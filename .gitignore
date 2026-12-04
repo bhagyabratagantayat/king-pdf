@@ -1,0 +1,31 @@
+# Dependencies & OS / Build
+node_modules/
+.next/
+dist/
+build/
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+
+# Runtime Private Storage & Logs
+runtime-storage/
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Test Reports / Temp Outputs
+test-results/
+playwright-report/
+.lighthouse/
+
+# Supplied Local Reference Captures (Untouched Workspace Files)
+screencapture-ilovepdf-*.pdf

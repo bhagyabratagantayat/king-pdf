@@ -1,0 +1,26 @@
+{
+  "name": "pdf-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular commercial-safe online PDF processing platform (PDF_PLATFORM)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@pdf-platform/api",
+    "dev:web": "npm run dev --workspace=@pdf-platform/web",
+    "build": "npm run build --workspace=@pdf-platform/shared && npm run build --workspace=@pdf-platform/configuration && npm run build --workspace=@pdf-platform/validation && npm run build --workspace=@pdf-platform/pdf-engine && npm run build --workspace=@pdf-platform/api && npm run build --workspace=@pdf-platform/web",
+    "test:unit": "npx tsx --test tests/unit/validation.test.ts",
+    "test:integration": "npx tsx --test tests/integration/api_full_lifecycle.test.ts",
+    "test:security": "npx tsx --test tests/security/security_suite.test.ts",
+    "test:e2e": "npx playwright test",
+    "test:python": ".\\.venv\\Scripts\\python.exe -m pytest tests/unit/python"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}
