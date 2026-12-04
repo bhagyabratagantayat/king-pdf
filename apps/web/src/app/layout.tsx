@@ -11,33 +11,50 @@ const validGaId = /^G-[A-Z0-9]{4,16}$/i.test(brand.gaMeasurementId) ? brand.gaMe
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
   title: {
-    default: `${brand.appName} – ${brand.tagline}`,
+    default: `${brand.appName} – Free Online PDF Tools, Converter and Editor`,
     template: `%s | ${brand.appName}`,
   },
   description:
-    'Free online PDF tools by KING PDF: merge PDF, split pages, compress PDF to 100KB or 200KB, convert JPG/PNG/Word/Excel/PPT to PDF, OCR Indian scripts, digitally sign, redact, and summarize.',
+    'Merge, split, compress, convert, edit and protect your PDF files with KING PDF. Simple, fast and accessible from any device across 33 specialized tools.',
   manifest: '/manifest.webmanifest',
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
+  },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: brand.siteUrl,
     siteName: brand.appName,
-    title: `${brand.appName} – ${brand.tagline}`,
+    title: `${brand.appName} – Every PDF Tool You Need. All in One Place.`,
     description:
-      '33 specialized PDF utilities built for fast browser workflows, clean mobile UX, and privacy-conscious document handling.',
+      '33 specialized PDF utilities built for fast mobile & desktop workflows: merge, split, compress to 100KB/200KB, convert JPG/Word/Excel/PPT, OCR, sign & redact.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'King PDF - Online PDF Tools Platform',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
-    title: `${brand.appName} – ${brand.tagline}`,
-    description: 'Free online PDF merger, compressor, converter, editor, OCR, and redaction tools.',
+    card: 'summary_large_image',
+    title: `${brand.appName} – Free Online PDF Tools, Converter and Editor`,
+    description: 'Merge, split, compress, convert, edit, OCR, digitally sign & permanently redact PDFs cleanly on any device.',
+    images: ['/og-image.png'],
   },
   verification: brand.gscVerificationToken ? { google: brand.gscVerificationToken } : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1d4ed8',
+  themeColor: '#E5322D',
   width: 'device-width',
   initialScale: 1,
 };
@@ -45,7 +62,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <body className="flex min-h-screen flex-col bg-white text-[#171717]">
         {validGaId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${validGaId}`} strategy="afterInteractive" />
@@ -57,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MicrosoftClarity projectId={brand.clarityProjectId} />
         <SwRegister />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 bg-white">{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -16,8 +16,8 @@ export default function FeaturesPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
       <header className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-wider text-blue-700">{brand.appName} Platform Capabilities</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#E5322D]">{brand.appName} Platform Capabilities</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#171717] sm:text-4xl">
           Purpose-Built PDF Engineering Across {TOOL_CATALOGUE.length} Specialized Tools
         </h1>
         <p className="mt-3 text-base text-slate-600">
@@ -49,7 +49,7 @@ export default function FeaturesPage() {
           },
         ].map((item) => (
           <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <item.icon className="h-6 w-6 text-blue-700" aria-hidden="true" />
+            <item.icon className="h-6 w-6 text-[#E5322D]" aria-hidden="true" />
             <h2 className="mt-3 text-base font-bold text-slate-900">{item.title}</h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
           </div>
@@ -65,13 +65,13 @@ export default function FeaturesPage() {
               <div key={cat.slug} className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-slate-900">{cat.label}</h3>
-                  <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">{catTools.length} tools</span>
+                  <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-bold text-[#E5322D]">{catTools.length} tools</span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">{cat.description}</p>
                 <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {catTools.map((t) => (
                     <li key={t.slug}>
-                      <Link href={`/tools/${t.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline">
+                      <Link href={`/tools/${t.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171717] hover:text-[#E5322D] hover:underline">
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                         <span>{t.name}</span>
                       </Link>
@@ -85,7 +85,7 @@ export default function FeaturesPage() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/tools" className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800">
+        <Link href="/tools" className="inline-flex items-center gap-2 rounded-xl bg-[#E5322D] px-5 py-3 text-sm font-bold text-white hover:bg-[#C92520]">
           Open All {TOOL_CATALOGUE.length} Tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Link href="/how-it-works" className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">

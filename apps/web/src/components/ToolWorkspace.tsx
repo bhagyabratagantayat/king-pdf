@@ -267,8 +267,8 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   return (
     <div className="space-y-6">
       {!serverAvailable && browserCapable && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 text-xs text-blue-950">
-          <strong>Private Browser Mode Active:</strong> This tool executes locally inside your browser using verified PDF/image engines—your document bytes are not sent to remote storage.
+        <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F7F7] px-4 py-2.5 text-xs text-[#171717]">
+          <strong className="text-[#E5322D]">Private Browser Mode Active:</strong> This tool executes locally inside your browser using verified PDF/image engines—your document bytes stay on your device.
         </div>
       )}
       {serverExclusiveOffline && (
@@ -428,7 +428,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             data-testid="run-tool-button"
             disabled={submitting || serverExclusiveOffline || files.some((f) => f.uploadStatus === 'uploading')}
             onClick={handleSubmitJob}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-50 sm:w-auto"
+            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#E5322D] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#C92520] disabled:opacity-50 sm:w-auto"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             <span>Run {tool.name}</span>

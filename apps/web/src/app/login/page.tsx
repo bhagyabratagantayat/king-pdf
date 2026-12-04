@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { BrandLogo } from '@pdf-platform/ui';
 import { getApiBaseUrl, isServerBackendConfigured } from '../../lib/apiClient';
 
 export default function LoginPage() {
@@ -38,26 +39,29 @@ export default function LoginPage() {
   };
 
   return (
-    <div data-clarity-mask="true" className="mx-auto max-w-md px-4 py-14">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Sign in to Account</h1>
-        <p className="mt-1 text-xs text-slate-600">Guest users can continue processing PDFs without signing in.</p>
+    <div data-clarity-mask="true" className="mx-auto max-w-md px-4 py-12">
+      <div className="rounded-2xl border border-[#EAEAEA] bg-white p-6 shadow-sm sm:p-8">
+        <div className="mb-5 flex justify-center">
+          <BrandLogo size="md" priority />
+        </div>
+        <h1 className="text-center text-2xl font-extrabold text-[#171717]">Login to Your Account</h1>
+        <p className="mt-1 text-center text-xs text-[#666666]">Guest users can run all supported PDF tools without signing in.</p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-slate-700">Email</label>
-            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <label htmlFor="email" className="block text-xs font-bold text-[#171717]">Email</label>
+            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-xl border border-[#EAEAEA] px-3 py-2.5 text-sm text-[#171717]" />
           </div>
           <div>
-            <label htmlFor="password" className="block text-xs font-semibold text-slate-700">Password</label>
-            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <label htmlFor="password" className="block text-xs font-bold text-[#171717]">Password</label>
+            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-xl border border-[#EAEAEA] px-3 py-2.5 text-sm text-[#171717]" />
           </div>
-          {error && <p role="alert" className="text-xs font-semibold text-red-600">{error}</p>}
-          <button type="submit" disabled={loading} className="w-full rounded-xl bg-blue-700 py-2.5 text-sm font-bold text-white hover:bg-blue-800 disabled:opacity-50">
-            {loading ? 'Signing in...' : 'Sign in'}
+          {error && <p role="alert" className="text-xs font-semibold text-[#E5322D]">{error}</p>}
+          <button type="submit" disabled={loading} className="min-h-[44px] w-full rounded-xl bg-[#E5322D] py-2.5 text-sm font-bold text-white transition hover:bg-[#C92520] disabled:opacity-50">
+            {loading ? 'Signing in...' : 'Login'}
           </button>
         </form>
-        <p className="mt-4 text-center text-xs text-slate-600">
-          Need an account? <Link href="/register" className="font-semibold text-blue-700 hover:underline">Create one</Link>
+        <p className="mt-4 text-center text-xs text-[#666666]">
+          Need an account? <Link href="/register" className="font-bold text-[#E5322D] hover:underline">Sign up</Link>
         </p>
       </div>
     </div>

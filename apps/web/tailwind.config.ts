@@ -9,14 +9,23 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#fef2f2',
+          100: '#fde8e8',
+          200: '#f9c8c7',
+          500: '#ef4444',
+          600: '#e5322d',
+          700: '#e5322d',
+          800: '#c92520',
+          900: '#991b1b',
+        },
+        ink: {
+          DEFAULT: '#171717',
+          muted: '#666666',
+        },
+        surface: {
+          DEFAULT: '#ffffff',
+          light: '#f7f7f7',
+          border: '#eaeaea',
         },
       },
     },

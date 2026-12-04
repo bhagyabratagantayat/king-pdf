@@ -15,8 +15,8 @@ export default function HowItWorksPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
       <header>
-        <p className="text-xs font-bold uppercase tracking-wider text-blue-700">Architecture &amp; Lifecycle</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">How {brand.appName} Processes Documents Safely</h1>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#E5322D]">Architecture &amp; Lifecycle</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#171717] sm:text-4xl">How {brand.appName} Processes Documents Safely</h1>
         <p className="mt-3 text-base text-slate-600">
           Whether executing directly inside your web browser or through an isolated server worker backend, every stage verifies real binary structures.
         </p>
@@ -46,7 +46,7 @@ export default function HowItWorksPage() {
           },
         ].map((item) => (
           <div key={item.step} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#E5322D]">
               <item.icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -57,10 +57,10 @@ export default function HowItWorksPage() {
         ))}
       </div>
 
-      <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-6">
-        <h2 className="text-lg font-bold text-slate-900">Ready to try a workflow?</h2>
+      <section className="rounded-2xl border border-[#EAEAEA] bg-[#F7F7F7] p-6">
+        <h2 className="text-lg font-bold text-[#171717]">Ready to try a workflow?</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/tools/merge-pdf" className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800">
+          <Link href="/tools/merge-pdf" className="inline-flex items-center gap-1.5 rounded-xl bg-[#E5322D] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#C92520]">
             Merge PDF <ArrowRight className="h-4 w-4" />
           </Link>
           <Link href="/tools/compress-pdf" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100">

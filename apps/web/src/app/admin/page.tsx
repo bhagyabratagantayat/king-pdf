@@ -53,7 +53,7 @@ export default function AdminDashboardPage() {
         <ShieldAlert className="mx-auto h-10 w-10 text-red-600" />
         <h1 className="mt-3 text-2xl font-bold text-slate-900">Protected Admin Area</h1>
         <p className="mt-2 text-sm text-slate-600">{authError}</p>
-        <Link href="/login" className="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/login" className="mt-5 inline-block rounded-xl bg-[#E5322D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C92520]">
           Sign in with Admin Credentials
         </Link>
       </div>
@@ -87,7 +87,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#E5322D] px-4 py-2 text-xs font-bold text-white hover:bg-[#C92520]"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
@@ -146,7 +146,7 @@ export default function AdminDashboardPage() {
               });
               void loadData();
             }}
-            className="rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white"
+            className="rounded-xl bg-[#E5322D] px-4 py-2 text-xs font-bold text-white hover:bg-[#C92520]"
           >
             Save Retention Policy
           </button>
@@ -205,7 +205,7 @@ export default function AdminDashboardPage() {
             ) : (
               overview.auditLogs.slice(0, 10).map((al) => (
                 <li key={al.id} className="rounded-lg bg-slate-50 p-2.5">
-                  <span className="font-bold text-blue-800">{al.action}</span> &rarr; {al.target_id} ({al.created_at.slice(0, 19)})
+                  <span className="font-bold text-[#171717]">{al.action}</span> &rarr; {al.target_id} ({al.created_at.slice(0, 19)})
                 </li>
               ))
             )}

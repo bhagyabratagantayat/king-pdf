@@ -100,10 +100,13 @@ async function main() {
   await page.waitForSelector('[data-testid="analytics-consent-banner"]', { state: 'detached', timeout: 5000 });
 
   // Soft-navigate using Next.js App Router <Link> elements (NO full page reloads)
-  await page.locator('header nav a[href="/tools"]').click();
+  await page.locator('header nav a[href="/tools/merge-pdf"]').click();
+  await page.waitForURL('**/tools/merge-pdf', { timeout: 10000 });
+
+  await page.locator('footer a[href="/tools"]').click();
   await page.waitForURL('**/tools', { timeout: 10000 });
 
-  await page.locator('header nav a[href="/tools/merge-pdf"]').click();
+  await page.locator('a[href="/tools/merge-pdf"]').first().click();
   await page.waitForURL('**/tools/merge-pdf', { timeout: 10000 });
 
   // Verify privacy masking on PDF upload, file queue, options, and results

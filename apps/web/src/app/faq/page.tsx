@@ -29,8 +29,8 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <header>
-        <p className="text-xs font-bold uppercase tracking-wider text-blue-700">{brand.appName} Documentation</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Frequently Asked Questions</h1>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#E5322D]">{brand.appName} Documentation</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#171717] sm:text-4xl">Frequently Asked Questions</h1>
         <p className="mt-3 text-base text-slate-600">
           Clear technical answers covering capabilities, boundaries, compression size targets, privacy guarantees, and mobile browser support.
         </p>
@@ -45,7 +45,7 @@ export default function FaqPage() {
                 <details key={item.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" open>
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-900">
                     <span>{item.question}</span>
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5322D]" aria-hidden="true" />
                   </summary>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.answer}</p>
                 </details>
@@ -57,11 +57,11 @@ export default function FaqPage() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700">
         Need further help or want to inspect security boundaries? Visit our{' '}
-        <Link href="/security" className="font-semibold text-blue-700 hover:underline">
+        <Link href="/security" className="font-bold text-[#E5322D] hover:underline">
           Security page
         </Link>{' '}
         or{' '}
-        <Link href="/contact" className="font-semibold text-blue-700 hover:underline">
+        <Link href="/contact" className="font-bold text-[#E5322D] hover:underline">
           Contact page
         </Link>
         .

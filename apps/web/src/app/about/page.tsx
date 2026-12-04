@@ -15,8 +15,8 @@ export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-sm leading-relaxed text-slate-700 sm:px-6 lg:px-8">
       <header>
-        <p className="text-xs font-bold uppercase tracking-wider text-blue-700">About Us</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">About {brand.appName}</h1>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#E5322D]">About Us</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#171717] sm:text-4xl">About {brand.appName}</h1>
       </header>
 
       <p>
@@ -40,7 +40,7 @@ export default function AboutPage() {
       </section>
 
       <div className="flex flex-wrap gap-3 pt-2">
-        <Link href="/tools" className="rounded-xl bg-blue-700 px-4 py-2.5 font-semibold text-white hover:bg-blue-800">
+        <Link href="/tools" className="rounded-xl bg-[#E5322D] px-4 py-2.5 font-bold text-white hover:bg-[#C92520]">
           Explore All {TOOL_CATALOGUE.length} Tools
         </Link>
         <Link href="/features" className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-100">

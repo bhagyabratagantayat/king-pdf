@@ -30,12 +30,12 @@ export function getBrandConfig(): BrandConfig {
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
     clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'znwza9zcym',
     theme: {
-      primaryHex: '#1D4ED8',
-      primaryHoverHex: '#1E40AF',
-      accentSkyHex: '#0EA5E9',
-      successHex: '#059669',
+      primaryHex: '#E5322D',
+      primaryHoverHex: '#C92520',
+      accentSkyHex: '#171717',
+      successHex: '#15803D',
       warningHex: '#D97706',
-      dangerHex: '#DC2626',
+      dangerHex: '#B91C1C',
     },
   };
 }

@@ -3,24 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --brand-primary: #1d4ed8;
-  --brand-primary-hover: #1e40af;
-  --brand-accent: #0ea5e9;
-  --surface-canvas: #f8fafc;
-  --surface-card: #ffffff;
-  --ink-primary: #0f172a;
-  --ink-muted: #475569;
+  --brand-red: #e5322d;
+  --brand-red-hover: #c92520;
+  --brand-black: #171717;
+  --brand-white: #ffffff;
+  --text-secondary: #666666;
+  --surface-light: #f7f7f7;
+  --border-subtle: #eaeaea;
 }
 
 html,
 body {
-  background-color: var(--surface-canvas);
-  color: var(--ink-primary);
+  background-color: var(--brand-white);
+  color: var(--brand-black);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 *:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--brand-red);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

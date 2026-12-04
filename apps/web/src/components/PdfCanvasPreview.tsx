@@ -128,12 +128,12 @@ export function PdfThumbnailGrid({
               onClick={() => onTogglePage?.(p)}
               aria-pressed={isSel}
               className={`relative flex flex-col items-center rounded-xl border-2 p-2 text-center transition ${
-                isSel ? 'border-blue-600 bg-blue-50 shadow-sm' : 'border-slate-200 bg-white hover:border-blue-300'
+                isSel ? 'border-[#E5322D] bg-red-50 shadow-sm' : 'border-[#EAEAEA] bg-white hover:border-[#E5322D]'
               }`}
             >
               <span
                 className={`absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${
-                  isSel ? 'bg-blue-700 text-white' : 'border border-slate-300 bg-white text-transparent'
+                  isSel ? 'bg-[#E5322D] text-white' : 'border border-[#EAEAEA] bg-white text-transparent'
                 }`}
               >
                 <Check className="h-3.5 w-3.5" />
@@ -222,7 +222,7 @@ export function PdfThumbnailGrid({
                 copy[idx] = { ...item, rotation: ((item.rotation + 90) % 360) as 0 | 90 | 180 | 270 };
                 onChangeOrganizePlan(copy);
               }}
-              className="rounded border border-slate-200 p-1 text-blue-700 hover:bg-blue-50"
+              className="rounded border border-red-200 p-1 text-[#E5322D] hover:bg-red-50"
             >
               <RotateCw className="h-3.5 w-3.5" />
             </button>
@@ -502,14 +502,14 @@ export function PdfCanvasPreview({
           <button
             type="button"
             onClick={() => setFitMode('width')}
-            className={`rounded-lg border px-2 py-1 font-medium ${fitMode === 'width' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-700'}`}
+            className={`rounded-lg border px-2 py-1 font-medium ${fitMode === 'width' ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white text-[#171717]'}`}
           >
             Fit Width
           </button>
           <button
             type="button"
             onClick={() => setFitMode('page')}
-            className={`rounded-lg border px-2 py-1 font-medium ${fitMode === 'page' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-700'}`}
+            className={`rounded-lg border px-2 py-1 font-medium ${fitMode === 'page' ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white text-[#171717]'}`}
           >
             Fit Page
           </button>
@@ -545,7 +545,7 @@ export function PdfCanvasPreview({
 
       {passwordNeeded ? (
         <div className="flex flex-col items-center gap-3 p-8 text-center">
-          <Lock className="h-8 w-8 text-blue-700" />
+          <Lock className="h-8 w-8 text-[#E5322D]" />
           <p className="text-sm font-semibold text-slate-800">This PDF is encrypted for viewing</p>
           <div className="flex gap-2">
             <input
@@ -581,7 +581,7 @@ export function PdfCanvasPreview({
                   right: `${cropMargins.rightPct * 100}%`,
                   bottom: `${cropMargins.bottomPct * 100}%`,
                 }}
-                className="pointer-events-none absolute border-2 border-dashed border-blue-600 bg-blue-500/10"
+                className="pointer-events-none absolute border-2 border-dashed border-[#E5322D] bg-red-500/10"
               />
             )}
 
@@ -635,12 +635,12 @@ export function PdfCanvasPreview({
                   width: `${Math.abs(dragCurrent.xPct - dragStart.xPct) * 100}%`,
                   height: `${Math.abs(dragCurrent.yPct - dragStart.yPct) * 100}%`,
                 }}
-                className="pointer-events-none absolute border-2 border-blue-600 bg-blue-500/20"
+                className="pointer-events-none absolute border-2 border-[#E5322D] bg-red-500/20"
               />
             )}
 
             {loadingPage && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/60 text-xs font-semibold text-blue-700">
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/60 text-xs font-semibold text-[#E5322D]">
                 Rendering PDF page...
               </div>
             )}

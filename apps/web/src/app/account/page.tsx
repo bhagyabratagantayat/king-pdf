@@ -30,7 +30,7 @@ export default function AccountPage() {
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-slate-900">Guest Session Active</h1>
         <p className="mt-2 text-sm text-slate-600">Sign in to inspect your personal recent job history and saved defaults.</p>
-        <Link href="/login" className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/login" className="mt-4 inline-block rounded-xl bg-[#E5322D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C92520]">
           Sign in
         </Link>
       </div>

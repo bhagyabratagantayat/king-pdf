@@ -65,17 +65,17 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <article className="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-        <Link href="/" className="hover:text-blue-700">Home</Link>
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#666666]">
+        <Link href="/" className="hover:text-[#E5322D]">Home</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/blog" className="hover:text-blue-700">Guides</Link>
+        <Link href="/blog" className="hover:text-[#E5322D]">Guides</Link>
         <span aria-hidden="true">/</span>
-        <span className="font-semibold text-slate-900">{post.category}</span>
+        <span className="font-semibold text-[#171717]">{post.category}</span>
       </nav>
 
       <header>
-        <div className="flex items-center gap-3 text-xs text-slate-500">
-          <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold text-blue-800">{post.category}</span>
+        <div className="flex items-center gap-3 text-xs text-[#666666]">
+          <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-bold text-[#E5322D]">{post.category}</span>
           <span>Published {post.publishedAt}</span>
           <span>&bull; {post.readingMinutes} min read</span>
         </div>
@@ -104,17 +104,17 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       </div>
 
       {relatedTools.length > 0 && (
-        <section className="rounded-2xl border border-blue-200 bg-blue-50/60 p-6">
-          <h2 className="text-base font-bold text-slate-900">Try Recommended Tools in {brand.appName}</h2>
+        <section className="rounded-2xl border border-[#EAEAEA] bg-[#F7F7F7] p-6">
+          <h2 className="text-base font-bold text-[#171717]">Try Recommended Tools in {brand.appName}</h2>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {relatedTools.map((rt) => (
               <Link
                 key={rt.slug}
                 href={`/tools/${rt.slug}`}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 hover:border-blue-400 hover:text-blue-700"
+                className="flex items-center justify-between rounded-xl border border-[#EAEAEA] bg-white p-4 text-sm font-bold text-[#171717] hover:border-[#E5322D] hover:text-[#E5322D]"
               >
                 <span>{rt.name}</span>
-                <ArrowRight className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#E5322D]" aria-hidden="true" />
               </Link>
             ))}
           </div>

@@ -1,5 +1,20 @@
-const STATIC_CACHE_NAME = 'kingpdf-shell-v2';
-const SHELL_URLS = ['/', '/tools', '/features', '/how-it-works', '/faq', '/security', '/manifest.webmanifest', '/icon.svg', '/pdf.worker.min.mjs'];
+const STATIC_CACHE_NAME = 'kingpdf-shell-v3';
+const SHELL_URLS = [
+  '/',
+  '/tools',
+  '/features',
+  '/how-it-works',
+  '/faq',
+  '/security',
+  '/manifest.webmanifest',
+  '/favicon.ico',
+  '/favicon-32x32.png',
+  '/apple-touch-icon.png',
+  '/icon-192x192.png',
+  '/brand/king-pdf-logo-sm.webp',
+  '/brand/king-pdf-logo-sm.png',
+  '/pdf.worker.min.mjs',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -52,8 +67,10 @@ self.addEventListener('fetch', (event) => {
   // Stale-while-revalidate strictly for static assets
   if (
     url.pathname.startsWith('/_next/static/') ||
+    url.pathname.startsWith('/brand/') ||
     url.pathname === '/pdf.worker.min.mjs' ||
-    url.pathname === '/icon.svg'
+    url.pathname === '/icon.svg' ||
+    url.pathname === '/favicon.ico'
   ) {
     event.respondWith(
       caches.match(req).then((cached) => {

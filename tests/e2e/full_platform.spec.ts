@@ -75,7 +75,7 @@ test.describe('KING PDF Complete Desktop, Mobile, SEO & 33-Tool E2E Verification
     page.on('pageerror', (e) => errors.push(e.message));
 
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Every essential PDF tool');
+    await expect(page.locator('h1')).toContainText('Every PDF Tool You Need');
 
     // Verify no horizontal overflow at 1280px and 1440px
     const overflow1280 = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

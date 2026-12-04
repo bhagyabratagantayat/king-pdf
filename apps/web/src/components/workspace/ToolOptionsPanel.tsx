@@ -110,7 +110,7 @@ export function ToolOptionsPanel({
             type="checkbox"
             checked={Boolean(options.preserveBookmarks ?? true)}
             onChange={(e) => patch('preserveBookmarks', e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-blue-700"
+            className="h-4 w-4 rounded border-slate-300 text-[#E5322D]"
           />
           <span>Preserve source PDF outline bookmarks</span>
         </label>
@@ -238,7 +238,7 @@ export function ToolOptionsPanel({
                   type="button"
                   onClick={() => patch('level', lvl.id)}
                   className={`rounded-xl border p-3 text-left transition ${
-                    (options.level ?? 'medium') === lvl.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'
+                    (options.level ?? 'medium') === lvl.id ? 'border-[#E5322D] bg-red-50' : 'border-[#EAEAEA] bg-white hover:border-[#E5322D]'
                   }`}
                 >
                   <p className="text-sm font-bold text-slate-900">{lvl.label}</p>
@@ -264,7 +264,7 @@ export function ToolOptionsPanel({
                     type="button"
                     onClick={() => patch('targetSizeKb', preset.val)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                      active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                      active ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white text-[#171717] hover:border-[#E5322D]'
                     }`}
                   >
                     {preset.label}
@@ -313,7 +313,7 @@ export function ToolOptionsPanel({
                   type="button"
                   onClick={() => toggleLang(l.code)}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
-                    langs.includes(l.code) ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700'
+                    langs.includes(l.code) ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white text-[#171717]'
                   }`}
                 >
                   {l.label}
@@ -435,7 +435,7 @@ export function ToolOptionsPanel({
                 type="button"
                 onClick={() => patch('sourceType', m.id)}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                  (options.sourceType ?? 'html') === m.id ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700'
+                  (options.sourceType ?? 'html') === m.id ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white text-[#171717]'
                 }`}
               >
                 {m.label}
@@ -464,7 +464,7 @@ export function ToolOptionsPanel({
                   <button
                     type="button"
                     onClick={() => onUrlPrecheck(String(options.url ?? ''))}
-                    className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                    className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-[#E5322D] hover:bg-red-100"
                   >
                     Verify URL
                   </button>
@@ -663,7 +663,7 @@ export function ToolOptionsPanel({
                 key={k}
                 type="button"
                 onClick={() => patch('kind', k)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${(options.kind ?? 'text') === k ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white'}`}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${(options.kind ?? 'text') === k ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white'}`}
               >
                 {k === 'text' ? 'Text Watermark' : 'Image Stamp Watermark'}
               </button>
@@ -740,7 +740,7 @@ export function ToolOptionsPanel({
                 type="button"
                 onClick={() => setActiveDrawTool(t)}
                 className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold capitalize ${
-                  activeDrawTool === t ? 'border-blue-600 bg-blue-700 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  activeDrawTool === t ? 'border-[#E5322D] bg-[#E5322D] text-white' : 'border-[#EAEAEA] bg-white text-[#171717] hover:bg-[#F7F7F7]'
                 }`}
               >
                 {t}
@@ -894,7 +894,7 @@ export function ToolOptionsPanel({
                 key={m.id}
                 type="button"
                 onClick={() => patch('mode', m.id)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${(options.mode ?? 'visual') === m.id ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white'}`}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${(options.mode ?? 'visual') === m.id ? 'border-[#E5322D] bg-red-50 text-[#E5322D]' : 'border-[#EAEAEA] bg-white'}`}
               >
                 {m.label}
               </button>
@@ -938,8 +938,8 @@ export function ToolOptionsPanel({
           )}
 
           {options.mode === 'cryptographic' && (
-            <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/50 p-3 text-xs">
-              <label className="flex items-center gap-2 font-semibold text-blue-950">
+            <div className="space-y-3 rounded-xl border border-[#EAEAEA] bg-[#F7F7F7] p-3 text-xs">
+              <label className="flex items-center gap-2 font-bold text-[#171717]">
                 <input
                   type="checkbox"
                   checked={Boolean(options.useTestSelfSignedCert ?? true)}
@@ -974,7 +974,7 @@ export function ToolOptionsPanel({
     case 'redact-pdf':
       return (
         <div className="space-y-3 text-sm">
-          <div className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-blue-950">
+          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50/70 p-3 text-xs text-[#171717]">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <span>Drag boxes directly over sensitive regions in the preview canvas AND/OR search exact keywords below. Marked items: {redactOverlays.length}.</span>
           </div>
@@ -993,7 +993,7 @@ export function ToolOptionsPanel({
             <button
               type="button"
               onClick={() => onSearchRedactTerms(String(options.rawSearchTerms ?? '').split(',').map((s) => s.trim()).filter(Boolean))}
-              className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+              className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-[#E5322D] hover:bg-red-100"
             >
               <Search className="h-3.5 w-3.5" /> Locate
             </button>

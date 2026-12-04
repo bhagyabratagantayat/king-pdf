@@ -163,8 +163,8 @@ export function MicrosoftClarity({ projectId }: { projectId: string }) {
           className="fixed bottom-3 right-3 z-40 w-[calc(100vw-1.5rem)] max-w-sm rounded-2xl border border-slate-200 bg-white/95 p-4 text-xs text-slate-700 shadow-lg backdrop-blur"
         >
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-2 font-bold text-slate-900">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+            <div className="flex items-center gap-2 font-bold text-[#171717]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5322D]" aria-hidden="true" />
               <span>Analytics &amp; Document Privacy</span>
             </div>
             <button
@@ -179,7 +179,7 @@ export function MicrosoftClarity({ projectId }: { projectId: string }) {
           <p className="mt-1.5 leading-relaxed text-slate-600">
             KING PDF only loads Microsoft Clarity UX analytics on public pages if you opt in. Zero ad cookies are used,
             and uploaded files, PDF previews, filenames, and passwords stay masked client-side.{' '}
-            <Link href="/privacy" className="font-semibold text-blue-700 underline">
+            <Link href="/privacy" className="font-semibold text-[#E5322D] underline">
               Privacy Policy
             </Link>
             .
@@ -189,7 +189,7 @@ export function MicrosoftClarity({ projectId }: { projectId: string }) {
               type="button"
               data-testid="consent-accept-btn"
               onClick={() => applyConsentChoice('granted')}
-              className="rounded-xl bg-blue-700 px-3.5 py-2 font-semibold text-white hover:bg-blue-800"
+              className="rounded-xl bg-[#E5322D] px-3.5 py-2 font-bold text-white hover:bg-[#C92520]"
             >
               Accept Analytics
             </button>
@@ -197,7 +197,7 @@ export function MicrosoftClarity({ projectId }: { projectId: string }) {
               type="button"
               data-testid="consent-decline-btn"
               onClick={() => applyConsentChoice('denied')}
-              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-100"
+              className="rounded-xl border border-[#EAEAEA] bg-white px-3.5 py-2 font-semibold text-[#171717] hover:bg-[#F7F7F7]"
             >
               Decline (No Cookies)
             </button>
