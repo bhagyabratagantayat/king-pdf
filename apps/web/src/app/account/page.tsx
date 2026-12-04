@@ -38,7 +38,7 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+    <div data-clarity-mask="true" className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">{data.user.displayName}</h1>

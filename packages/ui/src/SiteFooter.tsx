@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getBrandConfig } from '@pdf-platform/configuration';
+import { CookiePreferencesButton } from './CookiePreferencesButton';
 
 export function SiteFooter() {
   const brand = getBrandConfig();
@@ -63,7 +64,10 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>{brand.legalEntityName} &bull; {brand.tagline}</p>
-          <p>Contact: {brand.supportEmail}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <CookiePreferencesButton />
+            <p>Contact: {brand.supportEmail}</p>
+          </div>
         </div>
       </div>
     </footer>

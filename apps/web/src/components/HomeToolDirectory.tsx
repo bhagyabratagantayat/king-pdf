@@ -142,6 +142,7 @@ export function HomeToolDirectory() {
             <span>Select File</span>
             <input
               type="file"
+              data-clarity-mask="true"
               aria-label="Quick detect file type and open matching tool"
               className="sr-only"
               accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.pptx,.xlsx,.html,.htm"
@@ -151,7 +152,7 @@ export function HomeToolDirectory() {
         </div>
 
         {suggestedTool && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs">
+          <div data-clarity-mask="true" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs">
             <span className="font-medium text-blue-950">
               PDF detected (<strong>{suggestedTool}</strong>) — pick a workflow:
             </span>

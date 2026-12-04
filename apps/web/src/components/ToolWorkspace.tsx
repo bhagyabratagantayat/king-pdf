@@ -297,7 +297,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       />
 
       {showThumbnailSelector && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+        <div data-clarity-mask="true" className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-600">Select Pages Visually</p>
           <PdfThumbnailGrid
             file={primaryPdf.file}
@@ -311,7 +311,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       )}
 
       {showOrganizeGrid && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+        <div data-clarity-mask="true" className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-600">Arrange, Rotate, Duplicate or Delete Pages</p>
           <PdfThumbnailGrid
             file={primaryPdf.file}
@@ -355,7 +355,8 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       {/* Configuration Panel */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-500">Configuration</h2>
-        <ToolOptionsPanel
+        <div data-clarity-mask="true">
+          <ToolOptionsPanel
           tool={tool}
           options={options}
           setOptions={setOptions}
@@ -412,13 +413,14 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             setUrlCheckStatus(await r.json());
           }}
           urlCheckStatus={urlCheckStatus}
-        />
+          />
 
-        {submitError && (
-          <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
-            {submitError}
-          </div>
-        )}
+          {submitError && (
+            <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+              {submitError}
+            </div>
+          )}
+        </div>
 
         <div className="mt-5 flex justify-end">
           <button

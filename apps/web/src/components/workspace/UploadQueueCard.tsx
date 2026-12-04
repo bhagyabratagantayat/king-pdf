@@ -82,6 +82,7 @@ export function UploadQueueCard({
             ref={inputRef}
             type="file"
             data-testid="tool-file-input"
+            data-clarity-mask="true"
             aria-label={`Upload files for ${tool.name}`}
             accept={acceptAttr}
             multiple={allowMultiple}
@@ -97,7 +98,7 @@ export function UploadQueueCard({
       </div>
 
       {files.length > 0 && (
-        <ul className="space-y-2" aria-label="Selected files queue">
+        <ul className="space-y-2" aria-label="Selected files queue" data-clarity-mask="true">
           {files.map((item, idx) => (
             <li
               key={item.localId}

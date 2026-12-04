@@ -7,6 +7,7 @@ export interface BrandConfig {
   supportEmail: string;
   gscVerificationToken: string;
   gaMeasurementId: string;
+  clarityProjectId: string;
   theme: {
     primaryHex: string;
     primaryHoverHex: string;
@@ -27,6 +28,7 @@ export function getBrandConfig(): BrandConfig {
     supportEmail: process.env.BRAND_SUPPORT_EMAIL || 'support@kingpdf.web.app',
     gscVerificationToken: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
+    clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'znwza9zcym',
     theme: {
       primaryHex: '#1D4ED8',
       primaryHoverHex: '#1E40AF',

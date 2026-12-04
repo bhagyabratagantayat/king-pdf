@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { getBrandConfig } from '@pdf-platform/configuration';
 import { SiteFooter, SiteHeader, SwRegister } from '@pdf-platform/ui';
+import { MicrosoftClarity } from '../components/analytics/MicrosoftClarity';
 import './globals.css';
 
 const brand = getBrandConfig();
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Script>
           </>
         )}
+        <MicrosoftClarity projectId={brand.clarityProjectId} />
         <SwRegister />
         <SiteHeader />
         <main className="flex-1">{children}</main>

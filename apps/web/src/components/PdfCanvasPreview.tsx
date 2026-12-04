@@ -112,13 +112,13 @@ export function PdfThumbnailGrid({
   }, [file, mode]);
 
   if (errorMsg) {
-    return <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Thumbnail preview note: {errorMsg}</p>;
+    return <p data-clarity-mask="true" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Thumbnail preview note: {errorMsg}</p>;
   }
 
   if (mode === 'select') {
     const pages = Array.from({ length: numPages }, (_, i) => i + 1);
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
+      <div data-clarity-mask="true" className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
         {pages.map((p) => {
           const isSel = selectedPages.includes(p);
           return (
@@ -162,7 +162,7 @@ export function PdfThumbnailGrid({
   };
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+    <div data-clarity-mask="true" className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {organizePlan.map((item, idx) => (
         <div
           key={item.id}
@@ -460,7 +460,7 @@ export function PdfCanvasPreview({
   const pageOverlays = overlays.filter((o) => o.page === currentPage);
 
   return (
-    <div ref={containerRef} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div ref={containerRef} data-clarity-mask="true" className="rounded-2xl border border-slate-200 bg-white shadow-sm">
       {/* Viewer Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs">
         <div className="flex items-center gap-1">

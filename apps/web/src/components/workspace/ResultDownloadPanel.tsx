@@ -80,7 +80,7 @@ export function ResultDownloadPanel({
 
   if (job.status === 'failed' || job.status === 'cancelled') {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6" role="alert">
+      <div data-clarity-mask="true" className="rounded-2xl border border-red-200 bg-red-50 p-6" role="alert">
         <div className="flex items-start gap-3">
           <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-700" aria-hidden="true" />
           <div className="flex-1">
@@ -114,7 +114,7 @@ export function ResultDownloadPanel({
   const meta = (job.resultMeta ?? {}) as Record<string, unknown>;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm" data-testid="job-completed-panel">
+    <div data-clarity-mask="true" className="space-y-4 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm" data-testid="job-completed-panel">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
