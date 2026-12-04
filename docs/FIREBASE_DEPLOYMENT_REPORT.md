@@ -1,14 +1,14 @@
 # FIREBASE DEPLOYMENT & SEARCH CONSOLE HANDOVER REPORT — KING PDF
 
-**Deployment Timestamp:** `2026-12-04T17:35:25Z` (`task-996`, `task-1001`)
+**Deployment Timestamp:** `2026-12-04T17:48:37Z` (`task-1034`, `task-1039`, `task-1044`)
 **Authenticated Firebase Account:** `pdfsoftware2027@gmail.com` (`firebase-tools@15.37.0` executed on Node `v22.23.5`)
 **Firebase Project:** `kingpdf` (`Project Number: 431033839782`, Billing Tier: Spark Free)
 
 ---
 
 ## 1. Deployed URLs & Release Evidence
-- **Preview Channel URL (Tested First):** `https://kingpdf--preview-seo-3v0oqdcl.web.app` (Version `ec36bae3d14d0c4e`, expires `2026-12-11`) — **PASSED (`48/48` routes, `0` broken links, `9/9` browser PDF tools, Lighthouse `A11y: 100`)**
-- **Live Hosting Primary URL:** `https://kingpdf.web.app` (**DEPLOYED & VERIFIED HTTP 200**)
+- **Preview Channel URL (Tested First):** `https://kingpdf--preview-seo-3v0oqdcl.web.app` (Version `eb2be7ea7148f025`, expires `2026-12-11T17:43:38Z`) — **PASSED (`48/48` routes, `0` broken links, `9/9` browser PDF tools)**
+- **Live Hosting Primary URL:** `https://kingpdf.web.app` (Version `d7faac3c155fbf4d` — **DEPLOYED & VERIFIED HTTP 200**)
 - **Secondary Hosting Mirror:** `https://kingpdf.firebaseapp.com` (**HTTP 200 CONFIRMED**)
 - **Sitemap URL:** `https://kingpdf.web.app/sitemap.xml` (**`48` canonical URLs confirmed live**)
 - **Robots URL:** `https://kingpdf.web.app/robots.txt` (**Confirmed live**)
