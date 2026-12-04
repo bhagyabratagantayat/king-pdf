@@ -2,7 +2,7 @@
   "name": "pdf-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "Modular commercial-safe online PDF processing platform (PDF_PLATFORM)",
+  "description": "KING PDF — Commercial-safe online PDF processing platform",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -11,6 +11,7 @@
     "dev:api": "npm run dev --workspace=@pdf-platform/api",
     "dev:web": "npm run dev --workspace=@pdf-platform/web",
     "build": "npm run build --workspace=@pdf-platform/shared && npm run build --workspace=@pdf-platform/configuration && npm run build --workspace=@pdf-platform/validation && npm run build --workspace=@pdf-platform/pdf-engine && npm run build --workspace=@pdf-platform/api && npm run build --workspace=@pdf-platform/web",
+    "build:firebase": "node scripts/build-firebase.mjs",
     "test:unit": "npx tsx --test tests/unit/validation.test.ts",
     "test:integration": "npx tsx --test tests/integration/api_full_lifecycle.test.ts",
     "test:security": "npx tsx --test tests/security/security_suite.test.ts",

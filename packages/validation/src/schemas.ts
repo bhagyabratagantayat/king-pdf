@@ -15,8 +15,16 @@ export const ToolOptionSchemas = {
     ranges: z.string().max(500).optional(),
     interval: z.number().int().min(1).max(500).default(1),
   }),
+  'remove-pdf-pages': z.object({
+    pagesToRemove: z.array(z.number().int().min(1)).min(1),
+  }),
   'remove-pages': z.object({
     pagesToRemove: z.array(z.number().int().min(1)).min(1),
+  }),
+  'extract-pdf-pages': z.object({
+    ranges: z.string().min(1).max(500),
+    separateFiles: z.boolean().default(false),
+    preserveDocumentOrder: z.boolean().default(false),
   }),
   'extract-pages': z.object({
     ranges: z.string().min(1).max(500),
@@ -35,6 +43,7 @@ export const ToolOptionSchemas = {
   }),
   'compress-pdf': z.object({
     level: z.enum(['low', 'medium', 'high']).default('medium'),
+    targetSizeKb: z.number().int().min(20).max(51200).optional(),
   }),
   'repair-pdf': z.object({
     aggressiveSalvage: z.boolean().default(true),
@@ -45,6 +54,11 @@ export const ToolOptionSchemas = {
     dpi: z.number().int().min(100).max(300).default(180),
   }),
   'jpg-to-pdf': z.object({
+    pageSize: z.enum(['A4', 'Letter', 'Fit']).default('A4'),
+    orientation: z.enum(['auto', 'portrait', 'landscape']).default('auto'),
+    marginPt: z.number().min(0).max(72).default(18),
+  }),
+  'png-to-pdf': z.object({
     pageSize: z.enum(['A4', 'Letter', 'Fit']).default('A4'),
     orientation: z.enum(['auto', 'portrait', 'landscape']).default('auto'),
     marginPt: z.number().min(0).max(72).default(18),
@@ -208,6 +222,13 @@ export const ToolOptionSchemas = {
   'compare-pdf': z.object({
     highlightVisualDiffs: z.boolean().default(true),
     dpi: z.number().int().min(72).max(180).default(100),
+  }),
+  'ai-pdf-summarizer': z.object({
+    length: z.enum(['short', 'medium', 'detailed']).default('medium'),
+    engine: z.enum(['local_extractive', 'external_ai']).default('local_extractive'),
+    enableOcrFallback: z.boolean().default(true),
+    ocrLanguages: z.array(z.string()).default(['en']),
+    aiConsentAccepted: z.boolean().default(false),
   }),
   'ai-summarizer': z.object({
     length: z.enum(['short', 'medium', 'detailed']).default('medium'),

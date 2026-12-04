@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import type { ProcessingJobDTO, ToolDefinition } from '@pdf-platform/shared';
 import { Play } from 'lucide-react';
-import { fetchWithRetry, getApiBaseUrl, uploadFileWithBackoff } from '../lib/apiClient';
+import { fetchWithRetry, getApiBaseUrl, isServerBackendConfigured, uploadFileWithBackoff } from '../lib/apiClient';
 import {
   PdfCanvasPreview,
   PdfThumbnailGrid,
@@ -39,7 +39,14 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [job, setJob] = useState<ProcessingJobDTO | null>(null);
   const [deletedNow, setDeletedNow] = useState(false);
+  const [serverAvailable, setServerAvailable] = useState<boolean>(true);
 
+  useEffect(() => {
+    setServerAvailable(isServerBackendConfigured());
+  }, []);
+
+  const browserCapable = Boolean(tool.supportsBrowserFallback);
+  const serverExclusiveOffline = !serverAvailable && !browserCapable;
   const primaryPdf = files.find((f) => f.file.name.toLowerCase().endsWith('.pdf')) ?? null;
 
   const startSingleUpload = async (localId: string, file: File) => {
@@ -50,6 +57,32 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       )
     );
     try {
+      if (!isServerBackendConfigured()) {
+        if (!browserCapable) {
+          throw new Error(`${tool.name} requires a connected KING PDF Server Backend (Cloud Run / Docker API).`);
+        }
+        const { inspectClientFile } = await import('../lib/localPdfEngine');
+        const localInfo = await inspectClientFile(file, tool);
+        setFiles((prev) =>
+          prev.map((item) =>
+            item.localId === localId
+              ? {
+                  ...item,
+                  uploadStatus: 'uploaded',
+                  uploadProgress: 100,
+                  serverFileId: localInfo.fileId,
+                  pageCount: localInfo.pageCount,
+                  isEncrypted: localInfo.isEncrypted,
+                }
+              : item
+          )
+        );
+        if (typeof localInfo.pageCount === 'number' && localInfo.pageCount > 0) {
+          setTotalPages(localInfo.pageCount);
+        }
+        return;
+      }
+
       const uploaded = await uploadFileWithBackoff(file, tool.slug, {
         signal: ctrl.signal,
         onProgress: (pct) => {
@@ -121,9 +154,9 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
     }
 
     const finalOptions = { ...options };
-    if (tool.slug === 'remove-pages') {
+    if (tool.slug === 'remove-pages' || tool.slug === 'remove-pdf-pages') {
       finalOptions.pagesToRemove = selectedPages.length ? selectedPages : [1];
-    } else if (tool.slug === 'extract-pages' && !finalOptions.ranges) {
+    } else if ((tool.slug === 'extract-pages' || tool.slug === 'extract-pdf-pages') && !finalOptions.ranges) {
       finalOptions.ranges = selectedPages.length ? selectedPages.join(',') : '1';
     } else if (tool.slug === 'organize-pdf') {
       finalOptions.pagePlan = organizePlan.map(({ sourcePage, rotation }) => ({ sourcePage, rotation }));
@@ -144,6 +177,19 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
 
     setSubmitting(true);
     try {
+      if (!isServerBackendConfigured()) {
+        if (!browserCapable) {
+          throw new Error(`${tool.name} requires a connected KING PDF Server Backend (Cloud Run / Docker API).`);
+        }
+        const { executeBrowserToolJob } = await import('../lib/localPdfEngine');
+        const localJob = await executeBrowserToolJob(
+          tool,
+          files.filter((f) => f.uploadStatus === 'uploaded').map((f) => f.file),
+          finalOptions
+        );
+        setJob(localJob);
+        return;
+      }
       const idemKey = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
       const res = await fetchWithRetry(`${getApiBaseUrl()}/api/v1/jobs`, {
         method: 'POST',
@@ -202,7 +248,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
     };
   }, [job?.jobId, job?.status]);
 
-  const showThumbnailSelector = ['remove-pages', 'extract-pages', 'rotate-pdf'].includes(tool.slug) && primaryPdf;
+  const showThumbnailSelector = ['remove-pages', 'remove-pdf-pages', 'extract-pages', 'extract-pdf-pages', 'rotate-pdf'].includes(tool.slug) && primaryPdf;
   const showOrganizeGrid = tool.slug === 'organize-pdf' && primaryPdf;
   const showCanvasViewer =
     primaryPdf && ['edit-pdf', 'redact-pdf', 'crop-pdf', 'sign-pdf', 'pdf-forms', 'add-watermark', 'add-page-numbers'].includes(tool.slug);
@@ -220,6 +266,16 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
 
   return (
     <div className="space-y-6">
+      {!serverAvailable && browserCapable && (
+        <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 text-xs text-blue-950">
+          <strong>Private Browser Mode Active:</strong> This tool executes locally inside your browser using verified PDF/image engines—your document bytes are not sent to remote storage.
+        </div>
+      )}
+      {serverExclusiveOffline && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+          <strong>Server Backend Connection Required:</strong> {tool.name} executes via isolated server Python/Chromium workers (OCR, Office/HTML engines, PKCS#12 signing, deep redaction, or offline neural translation). Connect a deployed backend via <code className="font-mono">NEXT_PUBLIC_API_BASE_URL</code> (Cloud Run / Docker) to run this workflow remotely.
+        </div>
+      )}
       <UploadQueueCard
         tool={tool}
         files={files}
@@ -368,7 +424,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
           <button
             type="button"
             data-testid="run-tool-button"
-            disabled={submitting || files.some((f) => f.uploadStatus === 'uploading')}
+            disabled={submitting || serverExclusiveOffline || files.some((f) => f.uploadStatus === 'uploading')}
             onClick={handleSubmitJob}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-50 sm:w-auto"
           >
@@ -395,6 +451,10 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         }}
         onDeleteFilesNow={async () => {
           if (!job) return;
+          if (job.jobId.startsWith('local-')) {
+            setDeletedNow(true);
+            return;
+          }
           const r = await fetchWithRetry(`${getApiBaseUrl()}/api/v1/jobs/${job.jobId}/files`, { method: 'DELETE' });
           if (r.ok) setDeletedNow(true);
         }}

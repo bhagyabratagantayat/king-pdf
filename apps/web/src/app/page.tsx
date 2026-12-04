@@ -2,18 +2,41 @@ import React from 'react';
 import Link from 'next/link';
 import { Lock, Clock, CheckCircle2, ArrowRight, Cpu, FileCheck2 } from 'lucide-react';
 import { getBrandConfig } from '@pdf-platform/configuration';
+import { BLOG_POSTS, TOOL_CATALOGUE } from '@pdf-platform/shared';
 import { HomeToolDirectory } from '../components/HomeToolDirectory';
 
 export default function HomePage() {
   const brand = getBrandConfig();
 
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: brand.appName,
+        url: brand.siteUrl,
+        logo: `${brand.siteUrl}/icon.svg`,
+        email: brand.supportEmail,
+      },
+      {
+        '@type': 'WebSite',
+        name: brand.appName,
+        url: brand.siteUrl,
+        description:
+          'Free online PDF tools for merging, splitting, compressing, converting Word/JPG/PNG/Excel, OCR, editing, signing, and redacting documents.',
+      },
+    ],
+  };
+
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+
       {/* Hero Section — Original Blue & White Identity */}
       <section className="border-b border-blue-100 bg-gradient-to-b from-blue-50/90 via-white to-slate-50 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-semibold text-blue-800 shadow-sm">
-            <span>32 Purpose-Built PDF Engines</span>
+            <span>{TOOL_CATALOGUE.length} Purpose-Built PDF Tools</span>
             <span aria-hidden="true">&bull;</span>
             <span>Guest Ready</span>
             <span aria-hidden="true">&bull;</span>
@@ -23,8 +46,8 @@ export default function HomePage() {
             Every essential PDF tool engineered for speed, clarity, and control
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
-            {brand.appName} processes merges, splits, OCR with Indian language options, Office/HTML conversions,
-            permanent redactions, PAdES digital signatures, and summaries without cluttered popups.
+            {brand.appName} helps you merge, split, compress PDFs for strict portal size limits, convert JPG/PNG/Office
+            files, run searchable OCR, sign, permanently redact, and summarize documents cleanly without forced signups.
           </p>
         </div>
 
@@ -95,10 +118,16 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/privacy"
+                href="/how-it-works"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
               >
-                Privacy Policy (Draft)
+                How It Works
+              </Link>
+              <Link
+                href="/features"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                Full Features
               </Link>
             </div>
           </div>
@@ -120,10 +149,52 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Recent Guides Section for Organic Discovery & Internal Linking */}
+      <section className="border-b border-slate-200 bg-white px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-700">Guides &amp; Documentation</p>
+              <h2 className="mt-1 text-2xl font-bold text-slate-900">Practical PDF Guides from {brand.appName}</h2>
+            </div>
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
+              Browse all guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {BLOG_POSTS.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-blue-400 hover:bg-white"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800">
+                    {post.category}
+                  </span>
+                  <h3 className="mt-3 text-sm font-bold leading-snug text-slate-900">{post.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{post.summary}</p>
+                </div>
+                <span className="mt-4 text-xs font-semibold text-blue-700">Read guide &rarr;</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Platform FAQ */}
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-slate-50 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-center text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              See more answers across our{' '}
+              <Link href="/faq" className="font-semibold text-blue-700 hover:underline">
+                complete FAQ hub
+              </Link>
+              .
+            </p>
+          </div>
           <div className="mt-8 space-y-3">
             {[
               {

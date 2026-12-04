@@ -1,8 +1,18 @@
 export function getApiBaseUrl(): string {
+  const configured = (process.env.NEXT_PUBLIC_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (configured) return configured;
   if (typeof window !== 'undefined') {
-    return process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000';
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return `http://${host}:4000`;
+    }
+    return '';
   }
-  return process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:4000';
+  return 'http://127.0.0.1:4000';
+}
+
+export function isServerBackendConfigured(): boolean {
+  return getApiBaseUrl().length > 0;
 }
 
 export interface UploadProgressCallbacks {
@@ -41,8 +51,13 @@ export function uploadFileSingleAttempt(
   callbacks?: UploadProgressCallbacks
 ): Promise<Response & { jsonData?: unknown }> {
   return new Promise((resolve, reject) => {
+    const apiBase = getApiBaseUrl();
+    if (!apiBase) {
+      reject(new Error('Server API backend is not connected in static hosting mode.'));
+      return;
+    }
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${getApiBaseUrl()}/api/v1/uploads?toolSlug=${encodeURIComponent(toolSlug)}`, true);
+    xhr.open('POST', `${apiBase}/api/v1/uploads?toolSlug=${encodeURIComponent(toolSlug)}`, true);
     xhr.withCredentials = true;
 
     const onAbort = () => xhr.abort();

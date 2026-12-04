@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getApiBaseUrl } from '../../lib/apiClient';
+import { getApiBaseUrl, isServerBackendConfigured } from '../../lib/apiClient';
 
 interface AccountData {
   authenticated: boolean;
@@ -14,6 +14,10 @@ export default function AccountPage() {
   const [data, setData] = useState<AccountData | null>(null);
 
   useEffect(() => {
+    if (!isServerBackendConfigured()) {
+      setData({ authenticated: false });
+      return;
+    }
     fetch(`${getApiBaseUrl()}/api/v1/auth/me`, { credentials: 'include' })
       .then((r) => r.json())
       .then(setData)

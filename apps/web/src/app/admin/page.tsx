@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
-import { getApiBaseUrl } from '../../lib/apiClient';
+import { getApiBaseUrl, isServerBackendConfigured } from '../../lib/apiClient';
 
 interface AdminOverview {
   queue: { queuedCount: number; activeWorkers: number; maxConcurrentJobs: number; maxQueueDepth: number; queueDriver: string; workerHeartbeatAt: string };
@@ -23,6 +23,10 @@ export default function AdminDashboardPage() {
 
   const loadData = async () => {
     setAuthError(null);
+    if (!isServerBackendConfigured()) {
+      setAuthError('Administrator dashboard requires the KING PDF Cloud Run / Docker API backend (NEXT_PUBLIC_API_BASE_URL).');
+      return;
+    }
     try {
       const r = await fetch(`${getApiBaseUrl()}/api/v1/admin/overview`, { credentials: 'include' });
       if (r.status === 401 || r.status === 403) {

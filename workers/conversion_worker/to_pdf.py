@@ -357,7 +357,7 @@ def _html_to_pdf(input_files: list[dict], output_dir: str, work_dir: str, option
 
 
 def run_to_pdf_tool(tool_slug: str, input_files: list[dict], output_dir: str, work_dir: str, options: dict, hints: dict) -> tuple[list[dict], dict]:
-    if tool_slug == "jpg-to-pdf":
+    if tool_slug in ("jpg-to-pdf", "png-to-pdf"):
         return _jpg_to_pdf(input_files, output_dir, options)
     if tool_slug == "word-to-pdf":
         return _word_to_pdf(input_files[0], output_dir, work_dir, options, hints)

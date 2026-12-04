@@ -159,6 +159,7 @@ export function ToolOptionsPanel({
         </div>
       );
 
+    case 'remove-pdf-pages':
     case 'remove-pages':
       return (
         <div className="space-y-3 text-sm">
@@ -181,6 +182,7 @@ export function ToolOptionsPanel({
         </div>
       );
 
+    case 'extract-pdf-pages':
     case 'extract-pages':
       return (
         <div className="space-y-3 text-sm">
@@ -222,26 +224,54 @@ export function ToolOptionsPanel({
 
     case 'compress-pdf':
       return (
-        <div className="space-y-2 text-sm">
-          <label className="block text-xs font-semibold text-slate-700">Compression Level</label>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {[
-              { id: 'low', label: 'Low', hint: 'Lossless streams & light' },
-              { id: 'medium', label: 'Medium', hint: '150 DPI balanced quality' },
-              { id: 'high', label: 'High', hint: 'Aggressive image shrink' },
-            ].map((lvl) => (
-              <button
-                key={lvl.id}
-                type="button"
-                onClick={() => patch('level', lvl.id)}
-                className={`rounded-xl border p-3 text-left transition ${
-                  (options.level ?? 'medium') === lvl.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'
-                }`}
-              >
-                <p className="text-sm font-bold text-slate-900">{lvl.label}</p>
-                <p className="text-xs text-slate-600">{lvl.hint}</p>
-              </button>
-            ))}
+        <div className="space-y-3 text-sm">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">Compression Level</label>
+            <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {[
+                { id: 'low', label: 'Low', hint: 'Lossless streams & light' },
+                { id: 'medium', label: 'Medium', hint: '150 DPI balanced quality' },
+                { id: 'high', label: 'High', hint: 'Aggressive image shrink' },
+              ].map((lvl) => (
+                <button
+                  key={lvl.id}
+                  type="button"
+                  onClick={() => patch('level', lvl.id)}
+                  className={`rounded-xl border p-3 text-left transition ${
+                    (options.level ?? 'medium') === lvl.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'
+                  }`}
+                >
+                  <p className="text-sm font-bold text-slate-900">{lvl.label}</p>
+                  <p className="text-xs text-slate-600">{lvl.hint}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">Optional Target File Size Cap (Portal Uploads)</label>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              {[
+                { val: undefined, label: 'Auto Quality' },
+                { val: 100, label: 'Aim <= 100 KB' },
+                { val: 200, label: 'Aim <= 200 KB' },
+                { val: 500, label: 'Aim <= 500 KB' },
+                { val: 1024, label: 'Aim <= 1 MB' },
+              ].map((preset) => {
+                const active = (options.targetSizeKb ?? undefined) === preset.val;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => patch('targetSizeKb', preset.val)}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                      active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       );
@@ -321,6 +351,7 @@ export function ToolOptionsPanel({
     }
 
     case 'jpg-to-pdf':
+    case 'png-to-pdf':
     case 'word-to-pdf':
       return (
         <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
@@ -333,17 +364,17 @@ export function ToolOptionsPanel({
             >
               <option value="A4">A4</option>
               <option value="Letter">US Letter</option>
-              {tool.slug === 'jpg-to-pdf' && <option value="Fit">Fit to Image Size</option>}
+              {(tool.slug === 'jpg-to-pdf' || tool.slug === 'png-to-pdf') && <option value="Fit">Fit to Image Size</option>}
             </select>
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-700">Orientation</label>
             <select
-              value={String(options.orientation ?? (tool.slug === 'jpg-to-pdf' ? 'auto' : 'portrait'))}
+              value={String(options.orientation ?? (tool.slug === 'jpg-to-pdf' || tool.slug === 'png-to-pdf' ? 'auto' : 'portrait'))}
               onChange={(e) => patch('orientation', e.target.value)}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
             >
-              {tool.slug === 'jpg-to-pdf' && <option value="auto">Auto (Match Image)</option>}
+              {(tool.slug === 'jpg-to-pdf' || tool.slug === 'png-to-pdf') && <option value="auto">Auto (Match Image)</option>}
               <option value="portrait">Portrait</option>
               <option value="landscape">Landscape</option>
             </select>
@@ -414,7 +445,7 @@ export function ToolOptionsPanel({
           {(options.sourceType ?? 'html') === 'html' && (
             <textarea
               rows={5}
-              value={String(options.htmlContent ?? '<h1>Sample HTML Document</h1>\n<p>Rendered via PDF_PLATFORM Headless Chromium.</p>')}
+              value={String(options.htmlContent ?? '<h1>Sample HTML Document</h1>\n<p>Rendered via KING PDF Headless Chromium.</p>')}
               onChange={(e) => patch('htmlContent', e.target.value)}
               className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs"
             />
@@ -974,11 +1005,12 @@ export function ToolOptionsPanel({
         </div>
       );
 
+    case 'ai-pdf-summarizer':
     case 'ai-summarizer':
     case 'translate-pdf':
       return (
         <div className="space-y-3 text-sm">
-          {tool.slug === 'ai-summarizer' ? (
+          {tool.slug === 'ai-summarizer' || tool.slug === 'ai-pdf-summarizer' ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-semibold text-slate-700">Summary Length</label>

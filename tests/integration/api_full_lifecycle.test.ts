@@ -36,11 +36,11 @@ test('API lifecycle: migrations, 32 tools seed, upload->queue->protect->secret s
 
   const built = await buildApiServer(cfg);
   try {
-    // 1. Verify 18 normalized tables & 32 seeded tools
+    // 1. Verify 18 normalized tables & 33 seeded tools
     const toolsRes = await built.app.inject({ method: 'GET', url: '/api/v1/tools' });
     assert.equal(toolsRes.statusCode, 200);
     const toolsJson = toolsRes.json() as { tools: Array<{ slug: string }> };
-    assert.equal(toolsJson.tools.length, 32);
+    assert.equal(toolsJson.tools.length, 33);
 
     // 2. Upload real synthetic PDF fixture
     const fixturePath = path.resolve(process.cwd(), 'tests', 'fixtures', 'single_page.pdf');

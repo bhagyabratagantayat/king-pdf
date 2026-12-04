@@ -38,7 +38,7 @@ async function executeToolInBrowser(
     await expect(page.getByText('Rendering PDF page...')).toBeHidden({ timeout: 15_000 });
     await cvs.click({ position: { x: 100, y: 120 } });
     await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled({ timeout: 5_000 });
-  } else if (slug === 'extract-pages') {
+  } else if (slug === 'extract-pages' || slug === 'extract-pdf-pages') {
     await page.getByPlaceholder('e.g., 1, 3-5').fill('1');
   } else if (slug === 'pdf-forms') {
     await expect(page.getByText('full_name')).toBeVisible({ timeout: 15_000 });
@@ -68,8 +68,8 @@ async function executeToolInBrowser(
   }
 }
 
-test.describe('PDF_PLATFORM Complete Desktop, Mobile, SEO & 32-Tool E2E Verification', () => {
-  test('Desktop 1280px & 1440px homepage, search, SEO routes, zero overflow, screenshots', async ({ page }) => {
+test.describe('KING PDF Complete Desktop, Mobile, SEO & 33-Tool E2E Verification', () => {
+  test('Desktop 1280px & 1440px homepage, search, SEO routes, schemas, zero overflow, screenshots', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -91,13 +91,30 @@ test.describe('PDF_PLATFORM Complete Desktop, Mobile, SEO & 32-Tool E2E Verifica
     await expect(page.getByRole('heading', { name: 'Redact PDF' })).toBeVisible();
     await page.getByPlaceholder(/Search tools/i).fill('');
 
-    // Verify sitemap & robots & noindex
+    // Verify sitemap, robots, and all authority/SEO routes + schemas
     const sitemapRes = await page.request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     for (const tool of TOOL_CATALOGUE) {
       expect(sitemapXml).toContain(`/tools/${tool.slug}`);
     }
+    for (const extraRoute of ['/features', '/how-it-works', '/faq', '/about', '/contact', '/blog']) {
+      expect(sitemapXml).toContain(extraRoute);
+      const r = await page.goto(extraRoute, { waitUntil: 'networkidle' });
+      expect(r?.status()).toBe(200);
+      expect(await page.locator('h1').count()).toBe(1);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(canonical).toContain(extraRoute);
+    }
+
+    // Verify Blog Article schema & internal links
+    await page.goto('/blog/compress-pdf-to-100kb-200kb-without-blurry-text', { waitUntil: 'networkidle' });
+    const blogLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(blogLd || '').toContain('Article');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const homeLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(homeLd || '').toContain('Organization');
+    expect(homeLd || '').toContain('WebSite');
 
     const robotsRes = await page.request.get('/robots.txt');
     expect(robotsRes.status()).toBe(200);
@@ -167,19 +184,21 @@ test.describe('PDF_PLATFORM Complete Desktop, Mobile, SEO & 32-Tool E2E Verifica
   const enc = path.join(FIXTURES, 'encrypted_aes256.pdf');
   const jpg = path.join(FIXTURES, 'sample_photo.jpg');
   const docx = path.join(FIXTURES, 'sample_doc.docx');
+  const png = path.join(FIXTURES, 'sample_badge.png');
   const pptx = path.join(FIXTURES, 'sample_deck.pptx');
   const xlsx = path.join(FIXTURES, 'sample_sheet.xlsx');
 
   const toolMatrix: Array<[string, string[], string]> = [
     ['merge-pdf', [single, multi3], '%PDF-'],
     ['split-pdf', [multi3], 'PK'],
-    ['remove-pages', [multi3], '%PDF-'],
-    ['extract-pages', [multi3], '%PDF-'],
+    ['remove-pdf-pages', [multi3], '%PDF-'],
+    ['extract-pdf-pages', [multi3], '%PDF-'],
     ['organize-pdf', [multi3], '%PDF-'],
     ['compress-pdf', [heavy], '%PDF-'],
     ['repair-pdf', [corrupt], '%PDF-'],
     ['ocr-pdf', [scanned], '%PDF-'],
     ['jpg-to-pdf', [jpg], '%PDF-'],
+    ['png-to-pdf', [png], '%PDF-'],
     ['word-to-pdf', [docx], '%PDF-'],
     ['powerpoint-to-pdf', [pptx], '%PDF-'],
     ['excel-to-pdf', [xlsx], '%PDF-'],
@@ -200,13 +219,13 @@ test.describe('PDF_PLATFORM Complete Desktop, Mobile, SEO & 32-Tool E2E Verifica
     ['sign-pdf', [single], '%PDF-'],
     ['redact-pdf', [single], '%PDF-'],
     ['compare-pdf', [multi3, revised], '%PDF-'],
-    ['ai-summarizer', [single], '# Document Summary'],
+    ['ai-pdf-summarizer', [single], '# Document Summary'],
     ['translate-pdf', [single], '%PDF-'],
     ['pdf-to-markdown', [tablePdf], 'Quarterly Financial'],
   ];
 
   for (const [index, [slug, inputPaths, sig]] of toolMatrix.entries()) {
-    test(`Tool [${index + 1}/32]: ${slug} executes real browser upload -> process -> verified download -> delete`, async ({ page }) => {
+    test(`Tool [${index + 1}/33]: ${slug} executes real browser upload -> process -> verified download -> delete`, async ({ page }) => {
       test.setTimeout(90_000);
       await page.setViewportSize({ width: 1280, height: 800 });
       await executeToolInBrowser(page, slug, inputPaths, sig);

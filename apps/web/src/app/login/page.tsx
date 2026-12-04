@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { getApiBaseUrl } from '../../lib/apiClient';
+import { getApiBaseUrl, isServerBackendConfigured } from '../../lib/apiClient';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,6 +14,10 @@ export default function LoginPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isServerBackendConfigured()) {
+      setError('Account authentication requires connecting the Cloud Run / Docker API backend (NEXT_PUBLIC_API_BASE_URL). Public tools work in guest mode without signing in.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {

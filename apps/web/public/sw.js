@@ -1,5 +1,5 @@
-const STATIC_CACHE_NAME = 'pdf-platform-shell-v1';
-const SHELL_URLS = ['/', '/tools', '/security', '/manifest.webmanifest', '/icon.svg', '/pdf.worker.min.mjs'];
+const STATIC_CACHE_NAME = 'kingpdf-shell-v2';
+const SHELL_URLS = ['/', '/tools', '/features', '/how-it-works', '/faq', '/security', '/manifest.webmanifest', '/icon.svg', '/pdf.worker.min.mjs'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

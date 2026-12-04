@@ -1,0 +1,118 @@
+Keyword,Group,Search Intent,Country,Estimated Monthly Search Volume,SEO Difficulty,Competition,CPC,Role,Target Landing Page,Priority,Source
+"pdf tools",A. Homepage,Transactional / Navigational,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"free pdf tools",A. Homepage,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/,P0,Google Autocomplete (US/GB/CA/AU)
+"online pdf tools",A. Homepage,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/,P0,Google Autocomplete (IN/US/GB/CA)
+"all pdf tools",A. Homepage,Navigational / Directory,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools,P0,Seed Catalogue Intent
+"pdf editor online",A. Homepage,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/edit-pdf,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf converter online",A. Homepage,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools,P1,Catalogue Conversion Hub
+"free pdf converter",A. Homepage,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools,P1,Seed Catalogue Intent
+"online pdf editor",A. Homepage,Transactional,GB,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/edit-pdf,P1,Catalogue Intent
+"pdf utilities",A. Homepage,Informational / Navigational,CA,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/features,P2,Informational Hub
+"pdf processing tools",A. Homepage,Informational / Commercial,AU,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/how-it-works,P2,Architecture Hub
+"merge pdf",B. Merge PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/merge-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"merge pdf online",B. Merge PDF,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/merge-pdf,P0,Google Autocomplete (IN #2)
+"merge pdf files",B. Merge PDF,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/merge-pdf,P0,Google Autocomplete (US/GB/CA/AU)
+"merge pdf online free",B. Merge PDF,Transactional,CA,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/merge-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"combine pdf",B. Merge PDF,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/merge-pdf,P1,Seed Catalogue
+"combine pdf files",B. Merge PDF,Transactional,GB,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/merge-pdf,P1,Seed Catalogue
+"join pdf files",B. Merge PDF,Transactional,AU,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/merge-pdf,P2,Seed Catalogue
+"merge multiple pdfs",B. Merge PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/merge-pdf,P1,Seed Catalogue
+"merge pdf documents",B. Merge PDF,Transactional,GB,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/merge-pdf,P1,Google Autocomplete (GB)
+"free pdf merger",B. Merge PDF,Transactional,IN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/merge-pdf,P1,Seed Catalogue
+"pdf merger online",B. Merge PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/merge-pdf,P1,Seed Catalogue
+"merge pdf 500kb",B. Merge PDF,Transactional (Size Constrained),IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/merge-pdf,P1,Google Autocomplete (IN)
+"compress pdf",C. Compress PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/compress-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"compress pdf online",C. Compress PDF,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/compress-pdf,P0,Google Autocomplete (US/GB/CA/AU)
+"pdf compressor",C. Compress PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/compress-pdf,P0,Seed Catalogue
+"free pdf compressor",C. Compress PDF,Transactional,CA,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/compress-pdf,P1,Seed Catalogue
+"reduce pdf file size",C. Compress PDF,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/compress-pdf,P0,Google Autocomplete (US/CA/AU)
+"compress pdf without losing quality",C. Compress PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Long-tail,/blog/how-to-reduce-pdf-size-without-blurry-text,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"compress pdf to 100kb",C. Compress PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/compress-pdf,P0,Google Autocomplete (IN #4 / GB #4)
+"compress pdf to 200kb",C. Compress PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/compress-pdf,P0,Google Autocomplete (IN #2 / GB #2)
+"compress pdf to 500kb",C. Compress PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/compress-pdf,P1,Google Autocomplete (IN #3 / GB #6)
+"compress pdf to 1mb",C. Compress PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/compress-pdf,P1,Google Autocomplete (IN #7 / GB #8)
+"reduce pdf size online",C. Compress PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/compress-pdf,P1,Seed Catalogue
+"jpg to pdf",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/jpg-to-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"jpg to pdf online",D. Images & PDF,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/jpg-to-pdf,P0,Google Autocomplete (IN/GB/CA/AU)
+"convert jpg to pdf",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/jpg-to-pdf,P0,Seed Catalogue
+"jpg to pdf 100 kb",D. Images & PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/jpg-to-pdf,P1,Google Autocomplete (IN #3)
+"image to pdf",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/jpg-to-pdf,P0,Seed Catalogue
+"image to pdf converter",D. Images & PDF,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/jpg-to-pdf,P1,Seed Catalogue
+"png to pdf",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/png-to-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"png to pdf converter free",D. Images & PDF,Transactional,US,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/png-to-pdf,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"jpeg to pdf",D. Images & PDF,Transactional,GB,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/jpg-to-pdf,P1,Seed Catalogue
+"photo to pdf",D. Images & PDF,Transactional,IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/jpg-to-pdf,P1,Seed Catalogue
+"pictures to pdf",D. Images & PDF,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/jpg-to-pdf,P2,Seed Catalogue
+"multiple images to pdf",D. Images & PDF,Transactional,AU,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/jpg-to-pdf,P1,Seed Catalogue
+"convert images into pdf",D. Images & PDF,Transactional,CA,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/png-to-pdf,P2,Seed Catalogue
+"pdf to jpg",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/pdf-to-jpg,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf to jpg converter 100 kb",D. Images & PDF,Transactional (Size Target),IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/pdf-to-jpg,P1,Google Autocomplete (IN #4 / GB #7)
+"pdf to png",D. Images & PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/pdf-to-jpg,P1,Google Autocomplete / Tool Roadmap
+"pdf to word",E. PDF to Word,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/pdf-to-word,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf to docx",E. PDF to Word,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/pdf-to-word,P0,Seed Catalogue
+"pdf to word converter",E. PDF to Word,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/pdf-to-word,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"convert pdf to word online",E. PDF to Word,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/pdf-to-word,P0,Seed Catalogue
+"free pdf to word converter",E. PDF to Word,Transactional,GB,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/pdf-to-word,P1,Seed Catalogue
+"pdf to editable word",E. PDF to Word,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/pdf-to-word,P1,Seed Catalogue
+"pdf to docx online",E. PDF to Word,Transactional,CA,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/pdf-to-word,P1,Seed Catalogue
+"scanned pdf to word",E. PDF to Word,Transactional (OCR Workflow),IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/ocr-pdf,P1,Google Autocomplete (IN "pdf to word with ocr free")
+"word to pdf",F. Word to PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/word-to-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"docx to pdf",F. Word to PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/word-to-pdf,P0,Seed Catalogue
+"doc to pdf",F. Word to PDF,Transactional,IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/word-to-pdf,P1,Seed Catalogue
+"convert word to pdf",F. Word to PDF,Transactional,US,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/word-to-pdf,P0,Seed Catalogue
+"word document to pdf",F. Word to PDF,Transactional,GB,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/word-to-pdf,P1,Seed Catalogue
+"free word to pdf converter",F. Word to PDF,Transactional,AU,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/word-to-pdf,P1,Google Autocomplete
+"online word to pdf",F. Word to PDF,Transactional,CA,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/word-to-pdf,P1,Google Autocomplete
+"ppt to pdf",G. PowerPoint,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/powerpoint-to-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"pptx to pdf",G. PowerPoint,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/powerpoint-to-pdf,P1,Seed Catalogue
+"powerpoint to pdf",G. PowerPoint,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/powerpoint-to-pdf,P0,Seed Catalogue
+"pdf to powerpoint",G. PowerPoint,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/pdf-to-powerpoint,P0,Seed Catalogue
+"pdf to pptx",G. PowerPoint,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/pdf-to-powerpoint,P1,Seed Catalogue
+"convert pdf to ppt",G. PowerPoint,Transactional,IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/pdf-to-powerpoint,P1,Seed Catalogue
+"online powerpoint converter",G. PowerPoint,Transactional,GB,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/powerpoint-to-pdf,P2,Seed Catalogue
+"excel to pdf",H. Excel,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/excel-to-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"xlsx to pdf",H. Excel,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/excel-to-pdf,P1,Seed Catalogue
+"pdf to excel",H. Excel,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/pdf-to-excel,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf to xlsx",H. Excel,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/pdf-to-excel,P1,Seed Catalogue
+"pdf to excel converter",H. Excel,Transactional,IN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/pdf-to-excel,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"convert pdf tables to excel",H. Excel,Transactional,GB,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/pdf-to-excel,P1,Google Autocomplete (US "pdf to excel table")
+"edit pdf online",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/edit-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"edit pdf online free no sign up",I. Edit PDF,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/edit-pdf,P1,Google Autocomplete (US/GB/CA/AU)
+"pdf editor",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/edit-pdf,P0,Seed Catalogue
+"rotate pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/rotate-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"rotate pdf pages",I. Edit PDF,Transactional,IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/rotate-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"crop pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/crop-pdf,P1,Seed Catalogue
+"delete pdf pages",I. Edit PDF,Transactional,US,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/remove-pdf-pages,P0,Seed Catalogue
+"remove pages from pdf",I. Edit PDF,Transactional,IN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/remove-pdf-pages,P0,Google Autocomplete ("remove pdf pages")
+"extract pdf pages",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/extract-pdf-pages,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"split pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/split-pdf,P0,Seed Catalogue
+"organize pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/organize-pdf,P1,Seed Catalogue
+"add page numbers to pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/add-page-numbers,P1,Seed Catalogue
+"add watermark to pdf",I. Edit PDF,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/add-watermark,P1,Seed Catalogue
+"annotate pdf",I. Edit PDF,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/edit-pdf,P1,Seed Catalogue
+"protect pdf",J. PDF Security,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/protect-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"password protect pdf",J. PDF Security,Transactional,US,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/protect-pdf,P0,Google Autocomplete ("protect pdf with password")
+"unlock pdf",J. PDF Security,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/unlock-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"remove pdf password",J. PDF Security,Transactional,IN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/unlock-pdf,P0,Google Autocomplete ("unlock pdf password")
+"unlock pdf aadhar card",J. PDF Security,Informational / Transactional,IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/unlock-pdf,P1,Google Autocomplete (IN #9)
+"sign pdf online",J. PDF Security,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/sign-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"electronic pdf signature",J. PDF Security,Transactional / Informational,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/blog/pdf-visual-signature-vs-cryptographic-pades,P1,Seed Catalogue
+"redact pdf",J. PDF Security,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/redact-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"compare pdf files",J. PDF Security,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/compare-pdf,P1,Seed Catalogue
+"ocr pdf",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/ocr-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"ocr pdf online",K. OCR & AI,Transactional,IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/tools/ocr-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"convert scanned pdf to text",K. OCR & AI,Transactional,US,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Secondary,/blog/scanned-pdf-to-searchable-text-ocr-guide,P1,Seed Catalogue
+"searchable pdf converter",K. OCR & AI,Transactional,GB,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Long-tail,/tools/ocr-pdf,P1,Seed Catalogue
+"translate pdf",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Primary,/tools/translate-pdf,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"translate pdf english to hindi",K. OCR & AI,Transactional (Regional),IN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Long-tail,/tools/translate-pdf,P0,Google Autocomplete (IN #4)
+"pdf translator",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,High,UNKNOWN,Secondary,/tools/translate-pdf,P0,Seed Catalogue
+"summarize pdf",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/ai-pdf-summarizer,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"ai pdf summarizer",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/ai-pdf-summarizer,P0,Google Autocomplete ("summarize pdf ai")
+"pdf to markdown",K. OCR & AI,Transactional (Developer),Global EN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Primary,/tools/pdf-to-markdown,P0,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf to text",K. OCR & AI,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/pdf-to-markdown,P1,Google Autocomplete ("ocr pdf to text")
+"html to pdf",L. Additional,Transactional,Global EN,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Primary,/tools/html-to-pdf,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"pdf to pdfa",L. Additional,Transactional (Archival),Global EN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Primary,/tools/pdf-to-pdfa,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"repair pdf online",L. Additional,Transactional,Global EN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Primary,/tools/repair-pdf,P1,Google Autocomplete (IN/US/GB/CA/AU)
+"repair corrupted pdf",L. Additional,Transactional,IN,UNKNOWN,UNKNOWN,Low-Medium,UNKNOWN,Secondary,/tools/repair-pdf,P1,Google Autocomplete ("repair pdf corrupted file online")
+"pdf forms",L. Additional,Transactional / Navigational,Global EN,UNKNOWN,UNKNOWN,Medium,UNKNOWN,Primary,/tools/pdf-forms,P1,Seed Catalogue
+"fill pdf forms",L. Additional,Transactional,US,UNKNOWN,UNKNOWN,Medium-High,UNKNOWN,Secondary,/tools/pdf-forms,P0,Google Autocomplete (IN/US/GB/CA/AU)

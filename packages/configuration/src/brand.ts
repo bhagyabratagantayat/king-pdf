@@ -5,6 +5,8 @@ export interface BrandConfig {
   siteUrl: string;
   legalEntityName: string;
   supportEmail: string;
+  gscVerificationToken: string;
+  gaMeasurementId: string;
   theme: {
     primaryHex: string;
     primaryHoverHex: string;
@@ -17,12 +19,14 @@ export interface BrandConfig {
 
 export function getBrandConfig(): BrandConfig {
   return {
-    appName: process.env.NEXT_PUBLIC_APP_NAME || 'PDF_PLATFORM',
-    shortCode: 'PP',
-    tagline: process.env.NEXT_PUBLIC_APP_TAGLINE || 'Fast, private online PDF workspace',
-    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
-    legalEntityName: process.env.BRAND_COMPANY_LEGAL_NAME || 'PDF_PLATFORM Software (Draft Entity)',
-    supportEmail: process.env.BRAND_SUPPORT_EMAIL || 'security@pdf-platform.example.invalid',
+    appName: process.env.NEXT_PUBLIC_APP_NAME || 'KING PDF',
+    shortCode: 'KP',
+    tagline: process.env.NEXT_PUBLIC_APP_TAGLINE || 'Free Online PDF Tools, Converter and Editor',
+    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kingpdf.web.app').replace(/\/+$/, ''),
+    legalEntityName: process.env.BRAND_COMPANY_LEGAL_NAME || 'KING PDF',
+    supportEmail: process.env.BRAND_SUPPORT_EMAIL || 'support@kingpdf.web.app',
+    gscVerificationToken: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
+    gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
     theme: {
       primaryHex: '#1D4ED8',
       primaryHoverHex: '#1E40AF',

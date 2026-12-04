@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { getApiBaseUrl } from '../../lib/apiClient';
+import { getApiBaseUrl, isServerBackendConfigured } from '../../lib/apiClient';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -15,6 +15,10 @@ export default function RegisterPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isServerBackendConfigured()) {
+      setError('Account registration requires connecting the Cloud Run / Docker API backend (NEXT_PUBLIC_API_BASE_URL). Guest PDF tools remain ready immediately.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {

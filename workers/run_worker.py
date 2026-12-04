@@ -13,13 +13,13 @@ from common.io_utils import emit_progress
 from common.validator import validate_output_artifact
 
 
-ORGANIZE_TOOLS = {"merge-pdf", "split-pdf", "remove-pages", "extract-pages", "organize-pdf"}
+ORGANIZE_TOOLS = {"merge-pdf", "split-pdf", "remove-pages", "remove-pdf-pages", "extract-pages", "extract-pdf-pages", "organize-pdf"}
 OPTIMIZE_TOOLS = {"compress-pdf", "repair-pdf"}
 EDIT_TOOLS = {"rotate-pdf", "add-page-numbers", "add-watermark", "crop-pdf", "edit-pdf", "pdf-forms"}
 SECURITY_TOOLS = {"unlock-pdf", "protect-pdf", "sign-pdf", "redact-pdf", "compare-pdf"}
-TO_PDF_TOOLS = {"jpg-to-pdf", "word-to-pdf", "powerpoint-to-pdf", "excel-to-pdf", "html-to-pdf"}
+TO_PDF_TOOLS = {"jpg-to-pdf", "png-to-pdf", "word-to-pdf", "powerpoint-to-pdf", "excel-to-pdf", "html-to-pdf"}
 FROM_PDF_TOOLS = {"pdf-to-jpg", "pdf-to-word", "pdf-to-powerpoint", "pdf-to-excel", "pdf-to-pdfa"}
-AI_TOOLS = {"ai-summarizer", "translate-pdf", "pdf-to-markdown"}
+AI_TOOLS = {"ai-summarizer", "ai-pdf-summarizer", "translate-pdf", "pdf-to-markdown"}
 
 
 def dispatch_job(spec: dict) -> dict:

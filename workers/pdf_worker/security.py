@@ -16,7 +16,7 @@ def _generate_ephemeral_self_signed_p12(signer_name: str) -> bytes:
     from cryptography.x509.oid import NameOID
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     subject = issuer = x509.Name([
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "PDF_PLATFORM [TEST SELF-SIGNED]"),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "KING PDF [TEST SELF-SIGNED]"),
         x509.NameAttribute(NameOID.COMMON_NAME, f"{signer_name or 'Test Signer'} [TEST SELF-SIGNED]"),
     ])
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -243,7 +243,7 @@ def _sign_pdf(src_path: str, output_dir: str, options: dict) -> tuple[list[dict]
         emit_progress(35, "Loading PKCS#12 signing identity")
         use_test = bool(options.get("useTestSelfSignedCert", False))
         signer_name = str(options.get("signerName", "Document Signer"))
-        reason = str(options.get("reason", "Digitally signed via PDF_PLATFORM"))
+        reason = str(options.get("reason", "Digitally signed via KING PDF"))
         location = str(options.get("location", "India"))
 
         p12_path = os.path.join(output_dir, "_ephemeral_signer.p12")
@@ -489,7 +489,7 @@ def _compare_pdf(input_files: list[dict], output_dir: str, options: dict) -> tup
     y = h - 54
     c.setFont(font_name, 16)
     c.setFillColorRGB(0.11, 0.3, 0.85)
-    c.drawString(42, y, "PDF_PLATFORM — Document Comparison Report")
+    c.drawString(42, y, "KING PDF — Document Comparison Report")
     y -= 24
     c.setFont(font_name, 10)
     c.setFillColorRGB(0.1, 0.15, 0.25)

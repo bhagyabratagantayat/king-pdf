@@ -401,7 +401,7 @@ def _run_pdf_to_markdown(src_path: str, output_dir: str, options: dict) -> tuple
 
 def run_ai_tool(tool_slug: str, input_files: list[dict], output_dir: str, work_dir: str, options: dict, hints: dict) -> tuple[list[dict], dict]:
     src_path = input_files[0]["decryptedTempPath"]
-    if tool_slug == "ai-summarizer":
+    if tool_slug in ("ai-summarizer", "ai-pdf-summarizer"):
         return _run_ai_summarizer(src_path, output_dir, options, hints)
     if tool_slug == "translate-pdf":
         return _run_translate_pdf(src_path, output_dir, work_dir, options, hints)

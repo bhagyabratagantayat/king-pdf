@@ -1,6 +1,7 @@
 # Dependencies & OS / Build
 node_modules/
 .next/
+.next-export/
 dist/
 build/
 .venv/
@@ -22,10 +23,14 @@ logs/
 *.db-wal
 *.sqlite
 
-# Test Reports / Temp Outputs
+# Test Reports / Temp Outputs / Firebase
 test-results/
 playwright-report/
 .lighthouse/
+.firebase/
+apps/web/out/
+firebase-debug.log
+*-debug.log
 
 # Supplied Local Reference Captures (Untouched Workspace Files)
 screencapture-ilovepdf-*.pdf

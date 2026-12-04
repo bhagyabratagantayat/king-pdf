@@ -117,7 +117,7 @@ async function main() {
   const cfg = loadPlatformConfig();
   const built = await buildApiServer(cfg);
   await built.app.listen({ port: cfg.portApi, host: '0.0.0.0' });
-  console.log(`PDF_PLATFORM API listening on http://127.0.0.1:${cfg.portApi}`);
+  console.log(`KING PDF API listening on http://127.0.0.1:${cfg.portApi}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('server.ts') || process.argv[1]?.endsWith('server.js')) {

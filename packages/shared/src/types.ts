@@ -31,6 +31,7 @@ export interface ToolDefinition {
   allowUrlOrTextInput?: boolean;
   isAiTool?: boolean;
   requiresConsent?: boolean;
+  supportsBrowserFallback?: boolean;
   popular?: boolean;
   featured?: boolean;
   badge?: string;

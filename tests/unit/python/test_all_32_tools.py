@@ -70,13 +70,13 @@ def test_02_split_pdf_every_page_zip():
 
 
 def test_03_remove_pages():
-    res = _run("remove-pages", [(CORPUS["multi3"], "application/pdf")], {"pagesToRemove": [2]})
+    res = _run("remove-pdf-pages", [(CORPUS["multi3"], "application/pdf")], {"pagesToRemove": [2]})
     r = pypdf.PdfReader(sys.modules["io"].BytesIO(res["outputs"][0]["_bytes"]))
     assert len(r.pages) == 2
 
 
 def test_04_extract_pages():
-    res = _run("extract-pages", [(CORPUS["multi3"], "application/pdf")], {"ranges": "3, 1"})
+    res = _run("extract-pdf-pages", [(CORPUS["multi3"], "application/pdf")], {"ranges": "3, 1"})
     r = pypdf.PdfReader(sys.modules["io"].BytesIO(res["outputs"][0]["_bytes"]))
     assert len(r.pages) == 2
     assert "Section 3" in r.pages[0].extract_text()
@@ -92,11 +92,13 @@ def test_05_organize_pdf():
 
 
 def test_06_compress_pdf():
-    res = _run("compress-pdf", [(CORPUS["heavy"], "application/pdf")], {"level": "high"})
+    res = _run("compress-pdf", [(CORPUS["heavy"], "application/pdf")], {"level": "high", "targetSizeKb": 50})
     meta = res["resultMeta"]
     assert meta["compressedSizeBytes"] < meta["originalSizeBytes"]
     assert meta["compressionPercent"] > 10.0
     assert meta["readableTextPreserved"] is True
+    assert meta["targetSizeKb"] == 50
+    assert meta["targetAchieved"] is True
 
 
 def test_07_repair_pdf():
@@ -289,7 +291,7 @@ def test_29_compare_pdf():
 
 
 def test_30_ai_summarizer():
-    res = _run("ai-summarizer", [(CORPUS["single"], "application/pdf")], {"length": "medium", "engine": "local_extractive"})
+    res = _run("ai-pdf-summarizer", [(CORPUS["single"], "application/pdf")], {"length": "medium", "engine": "local_extractive"})
     meta = res["resultMeta"]
     assert len(meta["extractedFactsVerbatim"]) >= 1
     assert "24.5%" in json.dumps(meta)
@@ -308,3 +310,9 @@ def test_32_pdf_to_markdown():
     assert "# Quarterly Financial Summary" in md_text
     assert "| Department | Units | Revenue |" in md_text
     assert "https://example.org/ledger" in md_text
+
+
+def test_33_png_to_pdf():
+    res = _run("png-to-pdf", [(CORPUS["png"], "image/png")], {"pageSize": "A4", "orientation": "auto"})
+    r = pypdf.PdfReader(sys.modules["io"].BytesIO(res["outputs"][0]["_bytes"]))
+    assert len(r.pages) == 1

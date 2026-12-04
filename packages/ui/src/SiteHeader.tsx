@@ -62,7 +62,13 @@ export function SiteHeader({ currentUserEmail }: { currentUserEmail?: string | n
             </Link>
             <Link href="/tools" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
               <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-              All 32 Tools
+              All 33 Tools
+            </Link>
+            <Link href="/blog" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Guides
+            </Link>
+            <Link href="/faq" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              FAQ
             </Link>
           </nav>
         </div>
@@ -129,7 +135,19 @@ export function SiteHeader({ currentUserEmail }: { currentUserEmail?: string | n
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
             <Link href="/tools" onClick={() => setMobileOpen(false)} className="rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white">
-              All 32 PDF Tools
+              All 33 PDF Tools
+            </Link>
+            <Link href="/features" onClick={() => setMobileOpen(false)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+              Features
+            </Link>
+            <Link href="/how-it-works" onClick={() => setMobileOpen(false)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+              How It Works
+            </Link>
+            <Link href="/blog" onClick={() => setMobileOpen(false)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+              Guides
+            </Link>
+            <Link href="/faq" onClick={() => setMobileOpen(false)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+              FAQ
             </Link>
             <Link href="/security" onClick={() => setMobileOpen(false)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
               Security

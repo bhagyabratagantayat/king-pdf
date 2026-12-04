@@ -4,8 +4,8 @@ import { TOOL_CATALOGUE, TOOL_CATEGORIES } from '@pdf-platform/shared';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'All 32 PDF Tools Directory',
-  description: 'Browse every PDF organization, optimization, conversion, editing, signing, security, and intelligence tool organized cleanly by category.',
+  title: 'All PDF Tools Online — Complete Directory of 33 Tools',
+  description: 'Browse every KING PDF merge, split, compress, OCR, image/Office converter, editor, e-sign, security, and summarization tool cleanly by category.',
   alternates: { canonical: '/tools' },
 };
 

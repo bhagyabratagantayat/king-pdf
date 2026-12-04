@@ -51,7 +51,7 @@ test('Security Suite: spoofed binary, path traversal, SSRF, AI consent, CSRF Ori
     const travForm = makeForm('../../../evil;whoami|cat.pdf', 'application/pdf', validPdf);
     const rTrav = await built.app.inject({
       method: 'POST',
-      url: '/api/v1/uploads?toolSlug=ai-summarizer',
+      url: '/api/v1/uploads?toolSlug=ai-pdf-summarizer',
       headers: { 'content-type': travForm.contentType },
       payload: travForm.body,
     });
@@ -76,7 +76,7 @@ test('Security Suite: spoofed binary, path traversal, SSRF, AI consent, CSRF Ori
       method: 'POST',
       url: '/api/v1/jobs',
       payload: {
-        toolSlug: 'ai-summarizer',
+        toolSlug: 'ai-pdf-summarizer',
         fileIds: [travDto.fileId],
         options: { engine: 'external_ai', aiConsentAccepted: false },
       },

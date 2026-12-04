@@ -79,7 +79,7 @@ def run_organize_tool(tool_slug: str, input_files: list[dict], output_dir: str, 
             {"partsCount": len(part_paths), "parts": part_summaries},
         )
 
-    if tool_slug == "remove-pages":
+    if tool_slug in ("remove-pages", "remove-pdf-pages"):
         src = input_files[0]
         reader = _open_unencrypted_reader(src["decryptedTempPath"], src["originalName"])
         total_pages = len(reader.pages)
@@ -103,7 +103,7 @@ def run_organize_tool(tool_slug: str, input_files: list[dict], output_dir: str, 
             {"originalPages": total_pages, "removedPages": sorted(remove_set), "remainingPages": len(kept)},
         )
 
-    if tool_slug == "extract-pages":
+    if tool_slug in ("extract-pages", "extract-pdf-pages"):
         src = input_files[0]
         reader = _open_unencrypted_reader(src["decryptedTempPath"], src["originalName"])
         total_pages = len(reader.pages)

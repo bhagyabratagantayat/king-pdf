@@ -13,7 +13,7 @@ export default function NotFound() {
           Back to Home
         </Link>
         <Link href="/tools" className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">
-          Browse All 32 Tools
+          Browse All Tools
         </Link>
       </div>
     </div>

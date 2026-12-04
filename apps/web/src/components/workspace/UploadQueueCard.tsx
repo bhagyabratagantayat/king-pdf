@@ -82,6 +82,7 @@ export function UploadQueueCard({
             ref={inputRef}
             type="file"
             data-testid="tool-file-input"
+            aria-label={`Upload files for ${tool.name}`}
             accept={acceptAttr}
             multiple={allowMultiple}
             className="sr-only"

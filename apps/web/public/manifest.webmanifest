@@ -1,7 +1,7 @@
 {
-  "name": "PDF_PLATFORM Document Workspace",
-  "short_name": "PDF_PLATFORM",
-  "description": "Fast, privacy-conscious online PDF tools built for desktop and mobile browsers.",
+  "name": "KING PDF Online Workspace",
+  "short_name": "KING PDF",
+  "description": "Free online PDF tools for merging, splitting, compressing, converting, editing, signing, and redacting documents.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",

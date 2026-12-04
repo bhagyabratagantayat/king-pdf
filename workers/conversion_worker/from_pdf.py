@@ -409,7 +409,7 @@ def _pdf_to_pdfa(src_path: str, output_dir: str, options: dict) -> tuple[list[di
    <pdfaid:part>{part}</pdfaid:part>
    <pdfaid:conformance>{conformance}</pdfaid:conformance>
    <xmp:CreateDate>{now_iso}</xmp:CreateDate>
-   <xmp:CreatorTool>PDF_PLATFORM Archival Engine</xmp:CreatorTool>
+   <xmp:CreatorTool>KING PDF Archival Engine</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>

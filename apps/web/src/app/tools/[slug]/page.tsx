@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
 import { getBrandConfig } from '@pdf-platform/configuration';
-import { TOOL_BY_SLUG, TOOL_CATALOGUE } from '@pdf-platform/shared';
+import { BLOG_POSTS, TOOL_BY_SLUG, TOOL_CATALOGUE } from '@pdf-platform/shared';
 import { ToolWorkspace } from '../../../components/ToolWorkspace';
 
 export function generateStaticParams() {
@@ -34,10 +34,25 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
   const brand = getBrandConfig();
   const related = tool.relatedSlugs.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  const matchingGuides = BLOG_POSTS.filter((p) => p.relatedToolSlugs.includes(tool.slug));
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: `${tool.name} — ${brand.appName}`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any (Web Browser)',
+        url: `${brand.siteUrl}/tools/${tool.slug}`,
+        description: tool.metaDescription,
+        browserRequirements: 'Requires HTML5 Canvas and JavaScript',
+        publisher: {
+          '@type': 'Organization',
+          name: brand.appName,
+          url: brand.siteUrl,
+        },
+      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -112,10 +127,33 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           </div>
           <div className="flex items-start gap-2.5 rounded-xl bg-blue-50/70 p-4">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-slate-700">{tool.privacyNote}</p>
+            <div className="space-y-1 text-xs leading-relaxed text-slate-700">
+              <p>
+                <strong>Supported Formats:</strong> {tool.supportedFormatsNote}
+              </p>
+              <p>{tool.privacyNote}</p>
+            </div>
           </div>
         </section>
       </div>
+
+      {matchingGuides.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/40 p-6">
+          <h2 className="text-base font-bold text-slate-900">Helpful Guide for {tool.name}</h2>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {matchingGuides.map((g) => (
+              <Link
+                key={g.slug}
+                href={`/blog/${g.slug}`}
+                className="flex items-center justify-between rounded-xl border border-blue-200 bg-white p-4 text-sm font-semibold text-blue-800 hover:border-blue-400"
+              >
+                <span>{g.title}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Tool FAQ */}
       <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">

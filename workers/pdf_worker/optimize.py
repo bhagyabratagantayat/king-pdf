@@ -19,11 +19,7 @@ def _count_extracted_chars(pdf_path: str) -> int:
     return total
 
 
-def _compress_pdf_tool(src_path: str, output_dir: str, level: str) -> tuple[list[dict], dict]:
-    original_bytes = os.path.getsize(src_path)
-    chars_before = _count_extracted_chars(src_path)
-
-    emit_progress(20, "Reading PDF structure and image XObjects")
+def _run_compress_pass(src_path: str, out_path: str, max_dim: int | None, jpeg_q: int, strip_meta: bool) -> int:
     reader = pypdf.PdfReader(src_path, strict=False)
     if reader.is_encrypted:
         if reader.decrypt("") == 0:
@@ -33,11 +29,6 @@ def _compress_pdf_tool(src_path: str, output_dir: str, level: str) -> tuple[list
     writer.append(reader)
 
     images_optimized = 0
-    max_dim_map = {"low": None, "medium": 1200, "high": 820}
-    jpeg_q_map = {"low": 88, "medium": 70, "high": 45}
-    max_dim = max_dim_map.get(level, 1200)
-    jpeg_q = jpeg_q_map.get(level, 70)
-
     total_pages = len(writer.pages)
     for idx, page in enumerate(writer.pages, start=1):
         emit_progress(25 + int((idx / max(1, total_pages)) * 55), f"Optimizing page {idx}/{total_pages}")
@@ -51,7 +42,6 @@ def _compress_pdf_tool(src_path: str, output_dir: str, level: str) -> tuple[list
                     obj = xobjs[key].get_object()
                     if obj.get("/Subtype") == "/Image" and "/SMask" not in obj:
                         try:
-                            # Skip 1-bit masks/stencils so crisp scanned text/logos don't blur unhelpfully
                             bpc = int(obj.get("/BitsPerComponent", 8))
                             if bpc == 1:
                                 continue
@@ -96,12 +86,37 @@ def _compress_pdf_tool(src_path: str, output_dir: str, level: str) -> tuple[list
                             continue
 
     writer.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
-    if level == "high":
-        writer.add_metadata({"/Producer": "PDF_PLATFORM Optimizer"})
+    if strip_meta:
+        writer.add_metadata({"/Producer": "KING PDF Optimizer"})
 
-    out_path = os.path.join(output_dir, "compressed.pdf")
     with open(out_path, "wb") as f:
         writer.write(f)
+    return images_optimized
+
+
+def _compress_pdf_tool(src_path: str, output_dir: str, level: str, target_size_kb: int | None = None) -> tuple[list[dict], dict]:
+    original_bytes = os.path.getsize(src_path)
+    chars_before = _count_extracted_chars(src_path)
+    emit_progress(20, "Reading PDF structure and image XObjects")
+
+    out_path = os.path.join(output_dir, "compressed.pdf")
+    max_dim_map = {"low": None, "medium": 1200, "high": 820}
+    jpeg_q_map = {"low": 88, "medium": 70, "high": 45}
+    images_optimized = _run_compress_pass(
+        src_path,
+        out_path,
+        max_dim_map.get(level, 1200),
+        jpeg_q_map.get(level, 70),
+        level == "high",
+    )
+
+    if target_size_kb is not None and target_size_kb > 0:
+        target_bytes = target_size_kb * 1024
+        # Progressive adaptive sweeps when aiming for portal KB caps (e.g. 100KB / 200KB / 500KB)
+        for dim_step, q_step in ((900, 52), (720, 38), (540, 28)):
+            if os.path.getsize(out_path) <= target_bytes:
+                break
+            images_optimized = max(images_optimized, _run_compress_pass(src_path, out_path, dim_step, q_step, True))
 
     final_bytes = os.path.getsize(out_path)
     if final_bytes > original_bytes:
@@ -112,11 +127,14 @@ def _compress_pdf_tool(src_path: str, output_dir: str, level: str) -> tuple[list
 
     chars_after = _count_extracted_chars(out_path)
     reduction_pct = round(max(0.0, ((original_bytes - final_bytes) / max(1, original_bytes)) * 100.0), 2)
+    target_achieved = True if target_size_kb is None else final_bytes <= (target_size_kb * 1024)
 
     return (
         [{"filename": "compressed.pdf", "mimeType": "application/pdf", "tempPath": out_path}],
         {
             "level": level,
+            "targetSizeKb": target_size_kb,
+            "targetAchieved": target_achieved,
             "originalSizeBytes": original_bytes,
             "compressedSizeBytes": final_bytes,
             "compressionPercent": reduction_pct,
@@ -208,7 +226,9 @@ def _repair_pdf_tool(src_path: str, output_dir: str, options: dict) -> tuple[lis
 
 def run_optimize_tool(tool_slug: str, input_files: list[dict], output_dir: str, options: dict) -> tuple[list[dict], dict]:
     if tool_slug == "compress-pdf":
-        return _compress_pdf_tool(input_files[0]["decryptedTempPath"], output_dir, str(options.get("level", "medium")))
+        raw_target = options.get("targetSizeKb")
+        target_kb = int(raw_target) if raw_target is not None else None
+        return _compress_pdf_tool(input_files[0]["decryptedTempPath"], output_dir, str(options.get("level", "medium")), target_kb)
     if tool_slug == "repair-pdf":
         return _repair_pdf_tool(input_files[0]["decryptedTempPath"], output_dir, options)
     raise ValueError(f"Unsupported optimize tool: {tool_slug}")

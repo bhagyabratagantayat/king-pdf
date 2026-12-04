@@ -36,7 +36,9 @@ function getToolIcon(tool: ToolDefinition) {
       return <Combine className="h-5 w-5" />;
     case 'split-pdf':
     case 'extract-pages':
+    case 'extract-pdf-pages':
     case 'remove-pages':
+    case 'remove-pdf-pages':
       return <Scissors className="h-5 w-5" />;
     case 'organize-pdf':
       return <Layers className="h-5 w-5" />;
@@ -47,6 +49,7 @@ function getToolIcon(tool: ToolDefinition) {
     case 'ocr-pdf':
       return <ScanText className="h-5 w-5" />;
     case 'jpg-to-pdf':
+    case 'png-to-pdf':
     case 'pdf-to-jpg':
       return <ImageIcon className="h-5 w-5" />;
     case 'word-to-pdf':
@@ -73,6 +76,7 @@ function getToolIcon(tool: ToolDefinition) {
     case 'pdf-to-pdfa':
       return <ShieldCheck className="h-5 w-5" />;
     case 'ai-summarizer':
+    case 'ai-pdf-summarizer':
     case 'translate-pdf':
       return <Sparkles className="h-5 w-5" />;
     default:
@@ -105,7 +109,8 @@ export function HomeToolDirectory() {
     if (ext === '.docx' || ext === '.doc') return router.push('/tools/word-to-pdf');
     if (ext === '.pptx' || ext === '.ppt') return router.push('/tools/powerpoint-to-pdf');
     if (ext === '.xlsx' || ext === '.xls') return router.push('/tools/excel-to-pdf');
-    if (ext === '.jpg' || ext === '.jpeg' || ext === '.png' || ext === '.webp') return router.push('/tools/jpg-to-pdf');
+    if (ext === '.png') return router.push('/tools/png-to-pdf');
+    if (ext === '.jpg' || ext === '.jpeg' || ext === '.webp') return router.push('/tools/jpg-to-pdf');
     if (ext === '.html' || ext === '.htm') return router.push('/tools/html-to-pdf');
     setSuggestedTool(file.name);
   };
@@ -169,7 +174,7 @@ export function HomeToolDirectory() {
       <div className="space-y-4">
         <div className="mx-auto max-w-xl">
           <label htmlFor="tool-search" className="sr-only">
-            Search all 32 PDF tools
+            Search all {TOOL_CATALOGUE.length} PDF tools
           </label>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 text-slate-400" aria-hidden="true" />
